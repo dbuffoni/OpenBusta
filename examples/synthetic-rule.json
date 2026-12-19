@@ -1,0 +1,40 @@
+{
+  "id": "demo.multiply",
+  "version": 1,
+  "provenance": {
+    "uri": "urn:openbusta:synthetic",
+    "anchor": "demo",
+    "reviewer": null
+  },
+  "valid_time": {
+    "from": "2026-01-01T00:00:00Z",
+    "to": "2027-01-01T00:00:00Z"
+  },
+  "transaction_time": {
+    "from": "2026-02-01T00:00:00Z",
+    "to": null
+  },
+  "normative_text": {
+    "quotation": "Synthetic example only",
+    "paraphrase": "Multiply a fictional amount by a fictional rate"
+  },
+  "scope": {
+    "layer": 0,
+    "conditions": {
+      "scenario": "demo"
+    }
+  },
+  "body": {
+    "operation": "multiply",
+    "input": "amount",
+    "parameter": "0.10"
+  },
+  "defeated_by": [],
+  "golden_tests": [
+    {
+      "input": "100",
+      "expected": "10.00"
+    }
+  ],
+  "status": "synthetic"
+}
