@@ -1,5 +1,6 @@
 """Synthetic-only deterministic prototype, not a payroll calculator."""
 from datetime import datetime
+from .validation import validate_rule
 from decimal import Decimal, localcontext, ROUND_HALF_EVEN
 
 
@@ -19,6 +20,7 @@ def active(interval, at):
 
 
 def evaluate(rule, facts, valid_at, known_at):
+    validate_rule(rule)
     if rule["status"] != "synthetic" or rule["defeated_by"]:
         raise ValueError("Unsupported rule or override")
     if not active(rule["valid_time"], instant(valid_at)) or not active(rule["transaction_time"], instant(known_at)):
