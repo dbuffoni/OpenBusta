@@ -1,0 +1,3 @@
+# OpenBusta development instructions
+Follow docs/development.md: feature branches, reviewed pull requests, synthetic data only.
+At every daily development cycle (including no-code cycles), update portal/status.json: append a dated diary entry with actual work and evidence, update roadmap, coverage, issues, assumptions and decisions. Never mark a requirement verified without evidence. Run the existing tests and python portal/generate.py from the root (generated files are not committed). Include portal updates in the same reviewed PR as the work. Never publish real payroll data, secrets or unapproved statutory claims. GitHub Pages rebuilds on accepted main changes. Do not modify the daily appointment.
