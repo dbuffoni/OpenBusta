@@ -1,0 +1,68 @@
+{
+  "diary": [
+    {
+      "date": "2026-12-20",
+      "text": "Validazione JSON Schema integrata nel motore (PR #2).",
+      "evidence": "https://github.com/dbuffoni/OpenBusta/pull/2"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "Registro bitemporale dei parametri integrato nel repository (PR #3); portale proposto.",
+      "evidence": "https://github.com/dbuffoni/OpenBusta/pull/3"
+    }
+  ],
+  "roadmap": [
+    [
+      "Integrare il registro parametri nell'evaluatore",
+      "Da sviluppare"
+    ],
+    [
+      "Fonti normative approvate e tracciabili",
+      "Da definire"
+    ],
+    [
+      "Packaging e lock dipendenze",
+      "Da sviluppare"
+    ]
+  ],
+  "coverage": [
+    [
+      "Motore deterministico: moltiplicazione sintetica",
+      "Implementato, test presenti"
+    ],
+    [
+      "Validazione schema e formati",
+      "Implementato, test presenti"
+    ],
+    [
+      "Validità temporale e conoscenza",
+      "Implementato, test presenti"
+    ],
+    [
+      "Registro parametri bitemporale",
+      "Implementato separatamente, test presenti"
+    ],
+    [
+      "Calcolo cedolino reale",
+      "Non coperto"
+    ]
+  ],
+  "issues": [
+    [
+      "Assunzione",
+      "Solo fixture sintetiche"
+    ],
+    [
+      "Decisione",
+      "Fail closed per ambiguità e parametri mancanti"
+    ],
+    [
+      "Aperto",
+      "Licenza, fonti normative, integrazione registro nell'evaluatore"
+    ],
+    [
+      "Decisione",
+      "Portale aggiornato ad ogni ciclo; pubblicazione dopo revisione"
+    ]
+  ]
+}
