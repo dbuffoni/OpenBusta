@@ -93,8 +93,7 @@
       "additionalProperties": false,
       "required": [
         "operation",
-        "input",
-        "parameter"
+        "input"
       ],
       "properties": {
         "operation": {
@@ -106,8 +105,24 @@
         "parameter": {
           "type": "string",
           "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "parameter_ref": {
+          "type": "string",
+          "minLength": 1
         }
-      }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "parameter"
+          ]
+        },
+        {
+          "required": [
+            "parameter_ref"
+          ]
+        }
+      ]
     },
     "defeated_by": {
       "type": "array",
