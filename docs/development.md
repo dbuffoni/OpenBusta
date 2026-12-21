@@ -4,4 +4,4 @@ Python 3.12. Install dependencies with `python -m pip install -r requirements.tx
 
 ## Parameter registry
 
-The standalone `ParameterRegistry` resolves immutable decimal-string parameter versions by key, effective time and knowledge time, using half-open timezone-aware intervals. Missing or ambiguous matches fail closed. Sources are mandatory. The registry does not yet replace the evaluator's inline synthetic parameter; schema integration and normative sourcing remain open.
+The standalone `ParameterRegistry` resolves immutable decimal-string parameter versions by key, effective time and knowledge time, using half-open timezone-aware intervals. Missing or ambiguous matches fail closed. Sources are mandatory. The evaluator accepts either an inline `body.parameter` or a `body.parameter_ref` (exactly one). References require an explicit `registry=` argument and resolve using the same effective and knowledge timestamps as the rule. The trace includes parameter key, version and source. Existing inline rules retain their output shape. Normative sourcing and persistence remain open.
