@@ -29,6 +29,11 @@
       "date": "2026-12-22",
       "text": "A seguito del confronto sull'evoluzione del motore, documentate due proposte architetturali: formule componibili senza riscrivere Python e calcolo ordinato delle voci dipendenti. Nessuna modifica al motore né nuova copertura normativa.",
       "evidence": "docs/architecture-proposals.md"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "Concordato di mantenere semplice il portale di avanzamento e aggiungere in roadmap un portale funzionale separato per consultare le regole e simulare la loro applicazione. Registrata AP-003; nessuna nuova funzionalità implementata.",
+      "evidence": "docs/architecture-proposals.md"
     }
   ],
   "roadmap": [
@@ -56,6 +61,11 @@
       "5 · Verifica funzionale con professionisti",
       "Proposta, da pianificare",
       "Concordare casi sintetici attesi, verificare risultati, eccezioni e ricalcoli; misurare lacune e definire criteri di accettazione. Non implica autorizzazione all’uso reale."
+    ],
+    [
+      "6 · Portale funzionale delle regole e simulatore (AP-003)",
+      "Da pianificare",
+      "Portale dedicato, distinto dal monitoraggio: esplorare regole, fonti, parametri, versioni e dipendenze; visualizzare formule ed eseguire simulazioni sintetiche con il motore, mostrando tutti i passaggi. Dipende dalla maturità del modello delle regole e dell'orchestrazione."
     ]
   ],
   "coverage": [
@@ -130,6 +140,11 @@
       "Proposta",
       "AP-002 — Orchestrazione delle regole",
       "Calcolare le voci nell'ordine delle loro dipendenze e conservare la spiegazione dei passaggi; le precedenze normative richiedono criteri separati. Da revisionare e implementare."
+    ],
+    [
+      "Decisione",
+      "Separazione dei portali",
+      "Il portale di avanzamento resta focalizzato su diario, roadmap e prove. La consultazione e simulazione delle regole saranno un deliverable separato (AP-003)."
     ]
   ]
 }
