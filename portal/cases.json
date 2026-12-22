@@ -1,31 +1,182 @@
 {
-  "test_engine.EngineTests.test_golden": ["Calcoli", "Calcolo di un importo", "Base fittizia 100; coefficiente 0,10", "Risultato 10,00"],
-  "test_engine.EngineTests.test_valid_end_excluded": ["Decorrenza", "Regola scaduta", "Data 1/1/2027, termine escluso", "Calcolo rifiutato"],
-  "test_engine.EngineTests.test_not_yet_known": ["Decorrenza", "Regola non ancora conosciuta", "Conoscenza al 1/1/2026; disponibile dal 1/2/2026", "Calcolo rifiutato"],
-  "test_engine.EngineTests.test_draft_rejected": ["Controlli", "Regola in bozza", "Stato bozza", "Calcolo rifiutato"],
-  "test_engine.EngineTests.test_override_rejected": ["Controlli", "Regola con deroga", "Presenza di una regola prevalente non gestita", "Calcolo rifiutato"],
-  "test_engine.EngineTests.test_scope_mismatch": ["Controlli", "Condizioni non soddisfatte", "Dato di applicabilità mancante", "Calcolo rifiutato"],
-  "test_validation.ValidationTests.test_valid_fixture": ["Controlli", "Scheda della regola completa", "Esempio sintetico conforme", "Controllo formale superato"],
-  "test_validation.ValidationTests.test_missing_provenance": ["Controlli", "Fonte non indicata", "Scheda senza provenienza", "Calcolo rifiutato"],
-  "test_validation.ValidationTests.test_invalid_date": ["Controlli", "Data inesistente", "30 febbraio 2026", "Scheda rifiutata"],
-  "test_validation.ValidationTests.test_invalid_uri": ["Controlli", "Riferimento alla fonte malformato", "Indirizzo non valido", "Scheda rifiutata"],
-  "test_validation.ValidationTests.test_unknown_top_level_property": ["Controlli", "Campo non previsto", "Campo aggiuntivo non riconosciuto", "Scheda rifiutata"],
-  "test_validation.ValidationTests.test_invalid_parameter": ["Controlli", "Coefficiente non numerico", "Valore NaN", "Scheda rifiutata"],
-  "test_validation.ValidationTests.test_invalid_layer": ["Controlli", "Livello non previsto", "Livello 6, oltre quelli ammessi", "Scheda rifiutata"],
-  "test_parameters.ParameterTests.test_as_known_then": ["Parametri", "Valore noto alla data originaria", "Valore fittizio 0,10 noto il 1/1/2026", "Selezione versione 1"],
-  "test_parameters.ParameterTests.test_retroactive_revision_boundary": ["Parametri", "Revisione retroattiva", "Valore 0,12 noto dal 1/6/2026 per lo stesso periodo", "Selezione versione 2"],
-  "test_parameters.ParameterTests.test_end_exclusive": ["Parametri", "Parametro scaduto", "Data di validità 1/1/2027, termine escluso", "Ricerca rifiutata"],
-  "test_parameters.ParameterTests.test_unknown_key": ["Parametri", "Parametro inesistente", "Identificativo assente", "Ricerca rifiutata"],
-  "test_parameters.ParameterTests.test_ambiguous_revision": ["Parametri", "Due valori concorrenti", "Due versioni valide nello stesso momento", "Ricerca rifiutata"],
-  "test_parameters.ParameterTests.test_duplicate_version": ["Parametri", "Versione duplicata", "Stesso parametro e versione due volte", "Registro rifiutato"],
-  "test_parameters.ParameterTests.test_nonfinite_value": ["Parametri", "Valore non finito", "Valore NaN", "Parametro rifiutato"],
-  "test_parameters.ParameterTests.test_invalid_interval": ["Parametri", "Periodo non valido", "Inizio e fine coincidenti", "Parametro rifiutato"],
-  "test_parameters.ParameterTests.test_naive_timestamp": ["Parametri", "Data senza fuso orario", "Data 1/1/2026 senza ora e fuso", "Ricerca rifiutata"],
-  "test_parameter_references.ParameterReferenceTests.test_revision_and_trace": ["Calcoli", "Ricalcolo e tracciabilità", "Base 100, coefficienti 0,10 e 0,12", "10,00 e 12,00; versione e fonte della revisione presenti"],
-  "test_parameter_references.ParameterReferenceTests.test_missing_registry": ["Calcoli", "Registro parametri assente", "Regola con riferimento, senza registro", "Calcolo rifiutato"],
-  "test_parameter_references.ParameterReferenceTests.test_missing_parameter": ["Calcoli", "Parametro non trovato", "Registro vuoto", "Calcolo rifiutato"],
-  "test_parameter_references.ParameterReferenceTests.test_ambiguous_parameter": ["Calcoli", "Parametro ambiguo", "Due versioni concorrenti", "Calcolo rifiutato"],
-  "test_parameter_references.ParameterReferenceTests.test_both_forms_rejected": ["Calcoli", "Due modalità di definizione", "Valore diretto e riferimento insieme", "Calcolo rifiutato"],
-  "test_parameter_references.ParameterReferenceTests.test_neither_form_rejected": ["Calcoli", "Nessun coefficiente disponibile", "Né valore diretto né riferimento", "Calcolo rifiutato"],
-  "test_parameter_references.ParameterReferenceTests.test_inline_compatibility": ["Calcoli", "Compatibilità con regola semplice", "Base 100, valore diretto 0,10", "10,00; nessuna versione di parametro aggiunta"]
+  "test_engine.EngineTests.test_golden": [
+    "Calcoli",
+    "Calcolo di un importo",
+    "Base fittizia 100; coefficiente 0,10",
+    "Risultato 10,00"
+  ],
+  "test_engine.EngineTests.test_valid_end_excluded": [
+    "Decorrenza",
+    "Regola scaduta",
+    "Data 1/1/2027, termine escluso",
+    "Calcolo rifiutato"
+  ],
+  "test_engine.EngineTests.test_not_yet_known": [
+    "Decorrenza",
+    "Regola non ancora conosciuta",
+    "Conoscenza al 1/1/2026; disponibile dal 1/2/2026",
+    "Calcolo rifiutato"
+  ],
+  "test_engine.EngineTests.test_draft_rejected": [
+    "Controlli",
+    "Regola in bozza",
+    "Stato bozza",
+    "Calcolo rifiutato"
+  ],
+  "test_engine.EngineTests.test_override_rejected": [
+    "Controlli",
+    "Regola con deroga",
+    "Presenza di una regola prevalente non gestita",
+    "Calcolo rifiutato"
+  ],
+  "test_engine.EngineTests.test_scope_mismatch": [
+    "Controlli",
+    "Condizioni non soddisfatte",
+    "Dato di applicabilità mancante",
+    "Calcolo rifiutato"
+  ],
+  "test_validation.ValidationTests.test_valid_fixture": [
+    "Controlli",
+    "Scheda della regola completa",
+    "Esempio sintetico conforme",
+    "Controllo formale superato"
+  ],
+  "test_validation.ValidationTests.test_missing_provenance": [
+    "Controlli",
+    "Fonte non indicata",
+    "Scheda senza provenienza",
+    "Calcolo rifiutato"
+  ],
+  "test_validation.ValidationTests.test_invalid_date": [
+    "Controlli",
+    "Data inesistente",
+    "30 febbraio 2026",
+    "Scheda rifiutata"
+  ],
+  "test_validation.ValidationTests.test_invalid_uri": [
+    "Controlli",
+    "Riferimento alla fonte malformato",
+    "Indirizzo non valido",
+    "Scheda rifiutata"
+  ],
+  "test_validation.ValidationTests.test_unknown_top_level_property": [
+    "Controlli",
+    "Campo non previsto",
+    "Campo aggiuntivo non riconosciuto",
+    "Scheda rifiutata"
+  ],
+  "test_validation.ValidationTests.test_invalid_parameter": [
+    "Controlli",
+    "Coefficiente non numerico",
+    "Valore NaN",
+    "Scheda rifiutata"
+  ],
+  "test_validation.ValidationTests.test_invalid_layer": [
+    "Controlli",
+    "Livello non previsto",
+    "Livello 6, oltre quelli ammessi",
+    "Scheda rifiutata"
+  ],
+  "test_parameters.ParameterTests.test_as_known_then": [
+    "Parametri",
+    "Valore noto alla data originaria",
+    "Valore fittizio 0,10 noto il 1/1/2026",
+    "Selezione versione 1"
+  ],
+  "test_parameters.ParameterTests.test_retroactive_revision_boundary": [
+    "Parametri",
+    "Revisione retroattiva",
+    "Valore 0,12 noto dal 1/6/2026 per lo stesso periodo",
+    "Selezione versione 2"
+  ],
+  "test_parameters.ParameterTests.test_end_exclusive": [
+    "Parametri",
+    "Parametro scaduto",
+    "Data di validità 1/1/2027, termine escluso",
+    "Ricerca rifiutata"
+  ],
+  "test_parameters.ParameterTests.test_unknown_key": [
+    "Parametri",
+    "Parametro inesistente",
+    "Identificativo assente",
+    "Ricerca rifiutata"
+  ],
+  "test_parameters.ParameterTests.test_ambiguous_revision": [
+    "Parametri",
+    "Due valori concorrenti",
+    "Due versioni valide nello stesso momento",
+    "Ricerca rifiutata"
+  ],
+  "test_parameters.ParameterTests.test_duplicate_version": [
+    "Parametri",
+    "Versione duplicata",
+    "Stesso parametro e versione due volte",
+    "Registro rifiutato"
+  ],
+  "test_parameters.ParameterTests.test_nonfinite_value": [
+    "Parametri",
+    "Valore non finito",
+    "Valore NaN",
+    "Parametro rifiutato"
+  ],
+  "test_parameters.ParameterTests.test_invalid_interval": [
+    "Parametri",
+    "Periodo non valido",
+    "Inizio e fine coincidenti",
+    "Parametro rifiutato"
+  ],
+  "test_parameters.ParameterTests.test_naive_timestamp": [
+    "Parametri",
+    "Data senza fuso orario",
+    "Data 1/1/2026 senza ora e fuso",
+    "Ricerca rifiutata"
+  ],
+  "test_parameter_references.ParameterReferenceTests.test_revision_and_trace": [
+    "Calcoli",
+    "Ricalcolo e tracciabilità",
+    "Base 100, coefficienti 0,10 e 0,12",
+    "10,00 e 12,00; versione e fonte della revisione presenti"
+  ],
+  "test_parameter_references.ParameterReferenceTests.test_missing_registry": [
+    "Calcoli",
+    "Registro parametri assente",
+    "Regola con riferimento, senza registro",
+    "Calcolo rifiutato"
+  ],
+  "test_parameter_references.ParameterReferenceTests.test_missing_parameter": [
+    "Calcoli",
+    "Parametro non trovato",
+    "Registro vuoto",
+    "Calcolo rifiutato"
+  ],
+  "test_parameter_references.ParameterReferenceTests.test_ambiguous_parameter": [
+    "Calcoli",
+    "Parametro ambiguo",
+    "Due versioni concorrenti",
+    "Calcolo rifiutato"
+  ],
+  "test_parameter_references.ParameterReferenceTests.test_both_forms_rejected": [
+    "Calcoli",
+    "Due modalità di definizione",
+    "Valore diretto e riferimento insieme",
+    "Calcolo rifiutato"
+  ],
+  "test_parameter_references.ParameterReferenceTests.test_neither_form_rejected": [
+    "Calcoli",
+    "Nessun coefficiente disponibile",
+    "Né valore diretto né riferimento",
+    "Calcolo rifiutato"
+  ],
+  "test_parameter_references.ParameterReferenceTests.test_inline_compatibility": [
+    "Calcoli",
+    "Compatibilità con regola semplice",
+    "Base 100, valore diretto 0,10",
+    "10,00; nessuna versione di parametro aggiunta"
+  ],
+  "test_parameters.ParameterTests.test_malformed_decimal": [
+    "Parametri",
+    "Valore numerico malformato",
+    "Testo not-a-number al posto del coefficiente",
+    "Parametro rifiutato con errore di validazione"
+  ]
 }
