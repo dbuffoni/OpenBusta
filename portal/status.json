@@ -39,6 +39,11 @@
       "date": "2026-12-22",
       "text": "Riordinata la roadmap su indicazione di Daniele: prima consolidamento del motore, delle regole e delle interfacce del backend; il portale funzionale e simulatore sono una fase avanzata per evitare rilavorazioni grafiche. Nessuna modifica eseguibile.",
       "evidence": "docs/architecture-proposals.md"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "Documentata AP-004: agenti specializzati per dominio, proposte e pacchetti di modifica separati dal corpus in uso, revisione umana con notifiche e rinvio in analisi, approvazione e attivazione distinte. Nessuna modifica al motore.",
+      "evidence": "docs/architecture-proposals.md"
     }
   ],
   "roadmap": [
@@ -55,7 +60,7 @@
     [
       "3 · Raccolta e governo delle fonti",
       "Da definire",
-      "Identificare fonti, responsabilità di revisione, versioni, decorrenze e condizioni di applicabilità; concordare il trattamento di conflitti e deroghe. Può progredire in parallelo con il linguaggio."
+      "Identificare fonti, responsabilità di revisione, versioni, decorrenze e condizioni di applicabilità; concordare il trattamento di conflitti e deroghe. Può progredire in parallelo con il linguaggio. Deliverable esplicito AP-004: aggiornamento agentico per domini, staging, workflow di revisione umana singola o per pacchetti e pubblicazione/attivazione versionata separata dal motore. Prototipo backend prima del portale."
     ],
     [
       "4 · Modellazione delle regole retributive",
@@ -165,6 +170,11 @@
       "Decisione",
       "Backend prima dell'interfaccia funzionale",
       "Sviluppare il portale dedicato solo dopo aver consolidato il motore e i suoi contratti di integrazione per minimizzare rilavorazioni. Il portale di monitoraggio esistente mantiene il proprio scopo."
+    ],
+    [
+      "Decisione",
+      "Separazione fra agenti, approvazione e attivazione",
+      "Gli agenti propongono modifiche; i revisori umani possono approvare singolarmente o per pacchetto, rinviare in analisi o rifiutare. La pubblicazione e l'attivazione sono distinte e il motore legge soltanto snapshot approvati e attivi. Dettagli tecnici da revisionare in AP-004."
     ]
   ]
 }
