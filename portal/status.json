@@ -24,33 +24,63 @@
       "date": "2026-12-22",
       "text": "Revisione del portale per consulenti del lavoro: spiegazioni funzionali, roadmap per fasi, catalogo dei test e obbligo di aggiornamento a ogni intervento.",
       "evidence": "AGENTS.md"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "A seguito del confronto sull'evoluzione del motore, documentate due proposte architetturali: formule componibili senza riscrivere Python e calcolo ordinato delle voci dipendenti. Nessuna modifica al motore né nuova copertura normativa.",
+      "evidence": "docs/architecture-proposals.md"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "Concordato di mantenere semplice il portale di avanzamento e aggiungere in roadmap un portale funzionale separato per consultare le regole e simulare la loro applicazione. Registrata AP-003; nessuna nuova funzionalità implementata.",
+      "evidence": "docs/architecture-proposals.md"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "Riordinata la roadmap su indicazione di Daniele: prima consolidamento del motore, delle regole e delle interfacce del backend; il portale funzionale e simulatore sono una fase avanzata per evitare rilavorazioni grafiche. Nessuna modifica eseguibile.",
+      "evidence": "docs/architecture-proposals.md"
     }
   ],
   "roadmap": [
     [
       "1 · Fondamenta del motore",
       "Parzialmente realizzata",
-      "Controlli formali, calcolo sintetico, data di validità e conoscenza, registro già integrato; completare robustezza, casi limite e distribuzione del motore."
+      "Controlli formali, calcolo sintetico, date di validità e conoscenza, registro dei parametri integrato; completare robustezza, casi limite e distribuzione del motore."
     ],
     [
-      "2 · Raccolta e governo delle fonti",
+      "2 · Linguaggio delle regole ed espressioni (AP-001)",
+      "Proposta, da pianificare",
+      "Definire il linguaggio dichiarativo JSON e l'interprete: aritmetica, condizioni, scaglioni, arrotondamenti e riferimenti. Test per operatori, errori e compatibilità."
+    ],
+    [
+      "3 · Raccolta e governo delle fonti",
       "Da definire",
-      "Identificare fonti, competenze di revisione, versioni, decorrenze e condizioni di applicabilità; concordare il trattamento di conflitti e deroghe. Dipende da revisione professionale."
+      "Identificare fonti, responsabilità di revisione, versioni, decorrenze e condizioni di applicabilità; concordare il trattamento di conflitti e deroghe. Può progredire in parallelo con il linguaggio."
     ],
     [
-      "3 · Modellazione delle regole retributive",
+      "4 · Modellazione delle regole retributive",
       "Proposta, da pianificare",
-      "Definire elementi fissi e variabili, imponibili, contributi, trattenute e conguagli; scegliere un perimetro ristretto e documentato. Dipende da fonti e modello delle regole."
+      "Tradurre in regole elementi fissi e variabili, imponibili, contributi, trattenute e conguagli in un perimetro ristretto e documentato. Dipende da fonti e modello delle regole."
     ],
     [
-      "4 · Composizione del cedolino",
+      "5 · Orchestrazione e composizione del cedolino (AP-002)",
       "Proposta, da pianificare",
-      "Combinare regole con dipendenze esplicite, produrre un prospetto di calcolo e motivare ogni risultato. Dipende dalle regole validate."
+      "Combinare regole con dipendenze esplicite, selezionare quelle applicabili, motivare i risultati, gestire conflitti esplicitamente e produrre un prospetto di calcolo riproducibile."
     ],
     [
-      "5 · Verifica funzionale con professionisti",
+      "6 · Verifica funzionale con professionisti",
       "Proposta, da pianificare",
-      "Concordare casi sintetici attesi, verificare risultati, eccezioni e ricalcoli; misurare lacune e definire criteri di accettazione. Non implica autorizzazione all’uso reale."
+      "Concordare casi sintetici attesi, verificare risultati, eccezioni e ricalcoli; misurare lacune e definire criteri di accettazione. Non implica autorizzazione all’uso reale. Verifiche incrementali anche nelle fasi precedenti."
+    ],
+    [
+      "7 · Consolidamento del backend e interfacce di integrazione",
+      "Proposta, da pianificare",
+      "Stabilizzare semantica, contratti API o interfacce equivalenti, versionamento, tracciabilità, packaging e regressioni; verificare la riproducibilità. Condizione per avviare lo sviluppo del portale funzionale."
+    ],
+    [
+      "8 · Portale funzionale delle regole e simulatore (AP-003)",
+      "Fase avanzata, da pianificare",
+      "Solo dopo il consolidamento del backend: portale dedicato e distinto dal monitoraggio per consultare regole, fonti, parametri, versioni, formule e dipendenze; simulare su dati sintetici con il medesimo motore e tracciarne tutti i passaggi."
     ]
   ],
   "coverage": [
@@ -115,6 +145,26 @@
       "Decisione",
       "Portale aggiornato insieme alle modifiche",
       "Ogni intervento, anche occasionale, aggiorna il diario e riesamina roadmap, copertura e decisioni nella stessa pull request."
+    ],
+    [
+      "Proposta",
+      "AP-001 — Formule componibili",
+      "Rappresentare formule articolate combinando operatori controllati anziché scrivere codice per ogni regola. Da revisionare e implementare."
+    ],
+    [
+      "Proposta",
+      "AP-002 — Orchestrazione delle regole",
+      "Calcolare le voci nell'ordine delle loro dipendenze e conservare la spiegazione dei passaggi; le precedenze normative richiedono criteri separati. Da revisionare e implementare."
+    ],
+    [
+      "Decisione",
+      "Separazione dei portali",
+      "Il portale di avanzamento resta focalizzato su diario, roadmap e prove. La consultazione e simulazione delle regole saranno un deliverable separato (AP-003)."
+    ],
+    [
+      "Decisione",
+      "Backend prima dell'interfaccia funzionale",
+      "Sviluppare il portale dedicato solo dopo aver consolidato il motore e i suoi contratti di integrazione per minimizzare rilavorazioni. Il portale di monitoraggio esistente mantiene il proprio scopo."
     ]
   ]
 }
