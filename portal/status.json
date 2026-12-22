@@ -49,6 +49,11 @@
       "date": "2026-12-22",
       "text": "Concordata revisione AP-001: le formule diventano espressioni simboliche leggibili nei JSON; catalogo versionato di funzioni matematiche riutilizzabili, con test autonomi. La scelta della libreria di interpretazione resta da verificare. Nessuna modifica al motore o nuova copertura normativa.",
       "evidence": "docs/architecture-proposals.md"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "Concordato il catalogo dei simboli: ogni termine delle formule avrà un significato, un tipo, un'unità e una provenienza verificabili. Allineate AP-001/002/003/004: controllo automatico dei riferimenti, ricostruzione delle dipendenze, consultazione dei cataloghi nel futuro portale e revisione delle nuove definizioni proposte dagli agenti. Aggiornata la roadmap; nessuna modifica eseguibile, nessuna nuova copertura normativa o variazione del catalogo dei test.",
+      "evidence": "docs/architecture-proposals.md"
     }
   ],
   "roadmap": [
@@ -60,22 +65,22 @@
     [
       "2 · Linguaggio delle regole ed espressioni (AP-001)",
       "Proposta, da pianificare",
-      "Definire espressioni simboliche leggibili nei JSON, parser e validazione; confrontare librerie esistenti. Introdurre un catalogo di funzioni matematiche e di calcolo riutilizzabili, versionate e testabili singolarmente. Verificare precisione, condizioni, scaglioni, arrotondamenti e riferimenti."
+      "Definire espressioni simboliche leggibili nei JSON, parser e validazione; confrontare librerie esistenti. Introdurre un catalogo di funzioni matematiche e di calcolo riutilizzabili, versionate e testabili singolarmente. Verificare precisione, condizioni, scaglioni, arrotondamenti e riferimenti. Definire anche il catalogo dei simboli: significato, tipo, unità e origine di ogni dato, parametro o risultato richiamabile nelle formule; verificare i riferimenti senza duplicare i valori normativi."
     ],
     [
       "3 · Raccolta e governo delle fonti",
       "Da definire",
-      "Identificare fonti, responsabilità di revisione, versioni, decorrenze e condizioni di applicabilità; concordare il trattamento di conflitti e deroghe. Può progredire in parallelo con il linguaggio. Deliverable esplicito AP-004: aggiornamento agentico per domini, staging, workflow di revisione umana singola o per pacchetti e pubblicazione/attivazione versionata separata dal motore. Prototipo backend prima del portale."
+      "Identificare fonti, responsabilità di revisione, versioni, decorrenze e condizioni di applicabilità; concordare il trattamento di conflitti e deroghe. Può progredire in parallelo con il linguaggio. Deliverable esplicito AP-004: aggiornamento agentico per domini, staging, workflow di revisione umana singola o per pacchetti e pubblicazione/attivazione versionata separata dal motore. Prototipo backend prima del portale. I nuovi simboli e le loro modifiche passano dalla stessa revisione; nuove funzioni eseguibili richiedono anche revisione software e test."
     ],
     [
       "4 · Modellazione delle regole retributive",
       "Proposta, da pianificare",
-      "Tradurre in regole elementi fissi e variabili, imponibili, contributi, trattenute e conguagli in un perimetro ristretto e documentato. Dipende da fonti e modello delle regole."
+      "Tradurre in regole elementi fissi e variabili, imponibili, contributi, trattenute e conguagli in un perimetro ristretto e documentato. Dipende da fonti e modello delle regole. Dichiarare le voci prodotte da ciascuna regola usando simboli condivisi."
     ],
     [
       "5 · Orchestrazione e composizione del cedolino (AP-002)",
       "Proposta, da pianificare",
-      "Combinare regole con dipendenze esplicite, selezionare quelle applicabili, motivare i risultati, gestire conflitti esplicitamente e produrre un prospetto di calcolo riproducibile."
+      "Combinare regole con dipendenze esplicite, selezionare quelle applicabili, motivare i risultati, gestire conflitti esplicitamente e produrre un prospetto di calcolo riproducibile. Ricavare i collegamenti dalle formule e dalle condizioni, controllare che ogni voce provenga da una sorgente univoca e individuare le voci influenzate dalle modifiche."
     ],
     [
       "6 · Verifica funzionale con professionisti",
@@ -85,12 +90,12 @@
     [
       "7 · Consolidamento del backend e interfacce di integrazione",
       "Proposta, da pianificare",
-      "Stabilizzare semantica, contratti API o interfacce equivalenti, versionamento, tracciabilità, packaging e regressioni; verificare la riproducibilità. Condizione per avviare lo sviluppo del portale funzionale."
+      "Stabilizzare semantica, contratti API o interfacce equivalenti, versionamento, tracciabilità, packaging e regressioni; verificare la riproducibilità. Condizione per avviare lo sviluppo del portale funzionale. Stabilizzare anche i contratti dei cataloghi, la validazione dei riferimenti e la ricostruzione storica delle dipendenze."
     ],
     [
       "8 · Portale funzionale delle regole e simulatore (AP-003)",
       "Fase avanzata, da pianificare",
-      "Solo dopo il consolidamento del backend: portale dedicato e distinto dal monitoraggio per consultare regole, fonti, parametri, versioni, formule e dipendenze; simulare su dati sintetici con il medesimo motore e tracciarne tutti i passaggi."
+      "Solo dopo il consolidamento del backend: portale dedicato e distinto dal monitoraggio per consultare regole, fonti, parametri, versioni, formule e dipendenze; simulare su dati sintetici con il medesimo motore e tracciarne tutti i passaggi. Consultare il significato dei simboli, gli esempi delle funzioni e i collegamenti fra voci, usando gli stessi cataloghi e controlli del motore."
     ]
   ],
   "coverage": [
@@ -164,7 +169,7 @@
     [
       "Proposta",
       "AP-002 — Orchestrazione delle regole",
-      "Calcolare le voci nell'ordine delle loro dipendenze e conservare la spiegazione dei passaggi; le precedenze normative richiedono criteri separati. Da revisionare e implementare."
+      "Calcolare le voci nell'ordine delle loro dipendenze e conservare la spiegazione dei passaggi; le precedenze normative richiedono criteri separati. Da revisionare e implementare. Il grafo deriva dai riferimenti validati al catalogo dei simboli, senza mantenere una seconda fonte indipendente."
     ],
     [
       "Decisione",
@@ -185,6 +190,16 @@
       "Decisione",
       "AP-001 — Formule simboliche e catalogo delle funzioni",
       "Le formule sono scritte come espressioni leggibili; l'albero tecnico viene generato automaticamente. Funzioni di calcolo catalogate, versionate e testabili in modo indipendente. La scelta della libreria resta aperta."
+    ],
+    [
+      "Decisione",
+      "AP-001 — Catalogo dei simboli",
+      "Definire un vocabolario comune per dati, contesto, parametri e risultati con significato, tipo, unità e sorgente. I valori e le formule rimangono nei rispettivi registri. La validazione, la navigazione e l'analisi di impatto usano gli stessi riferimenti. Il catalogo è da implementare."
+    ],
+    [
+      "Aperto",
+      "Contratti dei cataloghi e DSL",
+      "Definire identificativi, tipi, unità, compatibilità, versionamento, modalità di risoluzione e scelta della libreria; verificare su esempi sintetici prima di estendere il perimetro."
     ]
   ]
 }
