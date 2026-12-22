@@ -9,60 +9,112 @@
       "date": "2026-12-21",
       "text": "Registro bitemporale dei parametri integrato nel repository (PR #3); portale proposto.",
       "evidence": "https://github.com/dbuffoni/OpenBusta/pull/3"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "Collegato il registro al calcolo: un esempio può recuperare il coefficiente corretto alla data richiesta e riportarne versione e fonte.",
+      "evidence": "https://github.com/dbuffoni/OpenBusta/pull/4"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "Introdotto il portale di avanzamento con diario, roadmap e prove software rigenerate dal repository.",
+      "evidence": "https://github.com/dbuffoni/OpenBusta/pull/5"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "Revisione del portale per consulenti del lavoro: spiegazioni funzionali, roadmap per fasi, catalogo dei test e obbligo di aggiornamento a ogni intervento.",
+      "evidence": "AGENTS.md"
     }
   ],
   "roadmap": [
     [
-      "Integrare il registro parametri nell'evaluatore",
-      "Da sviluppare"
+      "1 · Fondamenta del motore",
+      "Parzialmente realizzata",
+      "Controlli formali, calcolo sintetico, data di validità e conoscenza, registro già integrato; completare robustezza, casi limite e distribuzione del motore."
     ],
     [
-      "Fonti normative approvate e tracciabili",
-      "Da definire"
+      "2 · Raccolta e governo delle fonti",
+      "Da definire",
+      "Identificare fonti, competenze di revisione, versioni, decorrenze e condizioni di applicabilità; concordare il trattamento di conflitti e deroghe. Dipende da revisione professionale."
     ],
     [
-      "Packaging e lock dipendenze",
-      "Da sviluppare"
+      "3 · Modellazione delle regole retributive",
+      "Proposta, da pianificare",
+      "Definire elementi fissi e variabili, imponibili, contributi, trattenute e conguagli; scegliere un perimetro ristretto e documentato. Dipende da fonti e modello delle regole."
+    ],
+    [
+      "4 · Composizione del cedolino",
+      "Proposta, da pianificare",
+      "Combinare regole con dipendenze esplicite, produrre un prospetto di calcolo e motivare ogni risultato. Dipende dalle regole validate."
+    ],
+    [
+      "5 · Verifica funzionale con professionisti",
+      "Proposta, da pianificare",
+      "Concordare casi sintetici attesi, verificare risultati, eccezioni e ricalcoli; misurare lacune e definire criteri di accettazione. Non implica autorizzazione all’uso reale."
     ]
   ],
   "coverage": [
     [
-      "Motore deterministico: moltiplicazione sintetica",
-      "Implementato, test presenti"
+      "Calcolo di un importo",
+      "Prototipo sintetico",
+      "Moltiplicazione di un importo per un coefficiente, non un calcolo retributivo completo.",
+      "Calcoli"
     ],
     [
-      "Validazione schema e formati",
-      "Implementato, test presenti"
+      "Controllo della scheda di una regola",
+      "Implementato",
+      "Verifica presenza e formato dei dati richiesti; non interpreta la legge.",
+      "Controlli"
     ],
     [
-      "Validità temporale e conoscenza",
-      "Implementato, test presenti"
+      "Decorrenza e conoscenza",
+      "Implementato",
+      "Una regola opera solo nel periodo previsto e quando risulta conosciuta.",
+      "Decorrenza"
     ],
     [
-      "Registro parametri bitemporale",
-      "Implementato separatamente, test presenti"
+      "Versioni dei parametri e collegamento al calcolo",
+      "Implementato",
+      "Seleziona un valore univoco a due date e conserva il riferimento, la versione e la fonte.",
+      "Parametri"
     ],
     [
-      "Calcolo cedolino reale",
-      "Non coperto"
+      "Cedolino reale e copertura CCNL",
+      "Non coperto",
+      "Nessun calcolo retributivo reale validato; non utilizzare il prototipo per paghe.",
+      ""
     ]
   ],
   "issues": [
     [
-      "Assunzione",
-      "Solo fixture sintetiche"
+      "Decisione",
+      "Solo dati fittizi",
+      "Problema: proteggere dati personali e non spacciare esempi per valori legali. Scelta: esempi sintetici; alternativa futura: casi anonimizzati solo dopo valutazione e autorizzazione."
     ],
     [
       "Decisione",
-      "Fail closed per ambiguità e parametri mancanti"
+      "Fermarsi se la regola è incerta",
+      "Problema: una regola ambigua può produrre un importo non giustificato. Scelta: rifiutare i casi non risolti invece di scegliere automaticamente un valore."
+    ],
+    [
+      "Decisione",
+      "Conservare decorrenza e conoscenza",
+      "Problema: una revisione può essere conosciuta dopo la propria decorrenza. Scelta: conservare entrambe le date anziché sovrascrivere il valore precedente."
     ],
     [
       "Aperto",
-      "Licenza, fonti normative, integrazione registro nell'evaluatore"
+      "Fonti e interpretazione normativa",
+      "Definire fonti, modalità di revisione e gestione delle eccezioni con un consulente del lavoro. Nessuna approvazione normativa implicita."
+    ],
+    [
+      "Aperto",
+      "Licenza e distribuzione",
+      "Licenza e modalità di distribuzione restano da determinare."
     ],
     [
       "Decisione",
-      "Portale aggiornato ad ogni ciclo; pubblicazione dopo revisione"
+      "Portale aggiornato insieme alle modifiche",
+      "Ogni intervento, anche occasionale, aggiorna il diario e riesamina roadmap, copertura e decisioni nella stessa pull request."
     ]
   ]
 }
