@@ -39,6 +39,11 @@
       "date": "2026-12-22",
       "text": "Riordinata la roadmap su indicazione di Daniele: prima consolidamento del motore, delle regole e delle interfacce del backend; il portale funzionale e simulatore sono una fase avanzata per evitare rilavorazioni grafiche. Nessuna modifica eseguibile.",
       "evidence": "docs/architecture-proposals.md"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "Consolidamento del registro: un coefficiente non interpretabile come numero viene rifiutato con un errore di validazione esplicito. Aggiunto un caso sintetico; verifica CI richiesta. Roadmap, copertura funzionale e decisioni invariate: nessuna nuova regola o scelta architetturale.",
+      "evidence": "tests/test_parameters.py"
     }
   ],
   "roadmap": [
