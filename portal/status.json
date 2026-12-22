@@ -44,6 +44,11 @@
       "date": "2026-12-22",
       "text": "Documentata AP-004: agenti specializzati per dominio, proposte e pacchetti di modifica separati dal corpus in uso, revisione umana con notifiche e rinvio in analisi, approvazione e attivazione distinte. Nessuna modifica al motore.",
       "evidence": "docs/architecture-proposals.md"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "Concordata revisione AP-001: le formule diventano espressioni simboliche leggibili nei JSON; catalogo versionato di funzioni matematiche riutilizzabili, con test autonomi. La scelta della libreria di interpretazione resta da verificare. Nessuna modifica al motore o nuova copertura normativa.",
+      "evidence": "docs/architecture-proposals.md"
     }
   ],
   "roadmap": [
@@ -55,7 +60,7 @@
     [
       "2 · Linguaggio delle regole ed espressioni (AP-001)",
       "Proposta, da pianificare",
-      "Definire il linguaggio dichiarativo JSON e l'interprete: aritmetica, condizioni, scaglioni, arrotondamenti e riferimenti. Test per operatori, errori e compatibilità."
+      "Definire espressioni simboliche leggibili nei JSON, parser e validazione; confrontare librerie esistenti. Introdurre un catalogo di funzioni matematiche e di calcolo riutilizzabili, versionate e testabili singolarmente. Verificare precisione, condizioni, scaglioni, arrotondamenti e riferimenti."
     ],
     [
       "3 · Raccolta e governo delle fonti",
@@ -154,7 +159,7 @@
     [
       "Proposta",
       "AP-001 — Formule componibili",
-      "Rappresentare formule articolate combinando operatori controllati anziché scrivere codice per ogni regola. Da revisionare e implementare."
+      "Rappresentare formule articolate combinando operatori controllati; la revisione AP-001 concordata il 22 dicembre usa espressioni simboliche come sorgente e genera l'AST."
     ],
     [
       "Proposta",
@@ -175,6 +180,11 @@
       "Decisione",
       "Separazione fra agenti, approvazione e attivazione",
       "Gli agenti propongono modifiche; i revisori umani possono approvare singolarmente o per pacchetto, rinviare in analisi o rifiutare. La pubblicazione e l'attivazione sono distinte e il motore legge soltanto snapshot approvati e attivi. Dettagli tecnici da revisionare in AP-004."
+    ],
+    [
+      "Decisione",
+      "AP-001 — Formule simboliche e catalogo delle funzioni",
+      "Le formule sono scritte come espressioni leggibili; l'albero tecnico viene generato automaticamente. Funzioni di calcolo catalogate, versionate e testabili in modo indipendente. La scelta della libreria resta aperta."
     ]
   ]
 }
