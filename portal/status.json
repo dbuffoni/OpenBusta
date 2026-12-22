@@ -24,13 +24,18 @@
       "date": "2026-12-22",
       "text": "Revisione del portale per consulenti del lavoro: spiegazioni funzionali, roadmap per fasi, catalogo dei test e obbligo di aggiornamento a ogni intervento.",
       "evidence": "AGENTS.md"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "A seguito del confronto sull'evoluzione del motore, documentate due proposte architetturali: formule componibili senza riscrivere Python e calcolo ordinato delle voci dipendenti. Nessuna modifica al motore né nuova copertura normativa.",
+      "evidence": "docs/architecture-proposals.md"
     }
   ],
   "roadmap": [
     [
       "1 · Fondamenta del motore",
       "Parzialmente realizzata",
-      "Controlli formali, calcolo sintetico, data di validità e conoscenza, registro già integrato; completare robustezza, casi limite e distribuzione del motore."
+      "Controlli formali, calcolo sintetico, data di validità e conoscenza, registro già integrato; completare robustezza, casi limite e distribuzione del motore. Proposto un interprete di espressioni componibili (AP-001), da revisionare."
     ],
     [
       "2 · Raccolta e governo delle fonti",
@@ -45,7 +50,7 @@
     [
       "4 · Composizione del cedolino",
       "Proposta, da pianificare",
-      "Combinare regole con dipendenze esplicite, produrre un prospetto di calcolo e motivare ogni risultato. Dipende dalle regole validate."
+      "Combinare regole con dipendenze esplicite, produrre un prospetto di calcolo e motivare ogni risultato. Dipende dalle regole validate. Proposto un orchestratore separato con grafo di dipendenze (AP-002), da revisionare."
     ],
     [
       "5 · Verifica funzionale con professionisti",
@@ -115,6 +120,16 @@
       "Decisione",
       "Portale aggiornato insieme alle modifiche",
       "Ogni intervento, anche occasionale, aggiorna il diario e riesamina roadmap, copertura e decisioni nella stessa pull request."
+    ],
+    [
+      "Proposta",
+      "AP-001 — Formule componibili",
+      "Rappresentare formule articolate combinando operatori controllati anziché scrivere codice per ogni regola. Da revisionare e implementare."
+    ],
+    [
+      "Proposta",
+      "AP-002 — Orchestrazione delle regole",
+      "Calcolare le voci nell'ordine delle loro dipendenze e conservare la spiegazione dei passaggi; le precedenze normative richiedono criteri separati. Da revisionare e implementare."
     ]
   ]
 }
