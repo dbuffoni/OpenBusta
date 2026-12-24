@@ -57,7 +57,7 @@ Registro delle proposte tecniche da discutere e verificare prima dell'implementa
 ## AP-004 — Aggiornamento agentico del corpus e controllo delle versioni
 
 - **Data:** 2026-12-22
-- **Stato:** Proposta; separazione tra proposta, approvazione e attivazione, supporto alla revisione umana e per gruppi concordati con Daniele; disegno tecnico da revisionare.
+- **Stato:** Accettata come direzione architetturale (D01–D13 concordate il 2026-12-24); contratti tecnici e implementazione da verificare.
 - **Contesto:** un insieme di agenti specializzati per dominio (CCNL, leggi, contratti integrativi, fisco, previdenza) individua novità e propone nuove regole o modifiche al corpus. Il motore deterministico non deve dipendere dagli agenti.
 - **Confine architetturale:** il motore legge esclusivamente uno snapshot immutabile del corpus approvato e pubblicato, identificato da versione e hash. Nessun accesso degli agenti alle modifiche dirette del corpus utilizzato dal motore. I candidati sono conservati in un'area di staging separata; il linguaggio dichiarativo è il contratto condiviso. 
 - **Componenti proposti:** (1) agenti di dominio che producono candidati con fonte, motivazione, diff, decorrenza e test; (2) coordinatore del corpus e analisi di conflitti e dipendenze tra domini; (3) registro delle proposte e dei pacchetti di modifica versionati; (4) validatore e sandbox di test e regressioni; (5) workflow di revisione con inbox, notifiche, assegnazioni, richieste di chiarimento e storico delle decisioni; (6) servizio separato di pubblicazione/attivazione, che genera snapshot approvati e consente al motore di selezionare la versione corretta, senza chiamare agenti.
@@ -68,12 +68,42 @@ Registro delle proposte tecniche da discutere e verificare prima dell'implementa
 - **Conseguenze:** il servizio agentico può evolvere e fallire senza interrompere il motore. Il workflow umano può partire da meccanismi leggeri di revisione e notifiche, senza anticipare lo sviluppo del portale funzionale AP-003. Restano da definire i ruoli autorizzativi, il contratto degli artefatti, gli strumenti di notifica, il formato dei pacchetti e il coordinamento tra i tempi.
 - **Verifica proposta:** casi sintetici di proposta singola, pacchetti interdipendenti, modifiche rinviate, rifiuto, attivazione futura, aggiornamento retroattivo, baseline cambiata, fallimento dei test e conflitto tra domini; includere nuovi simboli con regole produttrici/consumatrici, riferimenti non inclusi nel pacchetto, collisioni, modifiche incompatibili di tipo/unità e tentativi di introdurre funzioni non approvate; verifica che nessun candidato non approvato o non attivo possa raggiungere il motore, che l'attivazione sia atomica e che ogni risultato sia riproducibile e auditabile. Nessuna approvazione normativa implicita.
 
+
+### Decisioni concordate D01–D13 (2026-12-24)
+
+Le seguenti scelte sono state concordate con Daniele; rappresentano requisiti di progettazione, non funzionalità implementate né approvazioni normative.
+
+| ID | Opzione | Decisione e vincoli |
+|---|---|---|
+| D01 | B | Agenti specialistici con identità persistente e coordinatore centrale; configurabili per dominio e predisposti per una futura gerarchia. |
+| D02 | A | Source Registry chiuso: accesso esclusivamente a fonti censite e autorizzate da persone, assegnate per agente; archivio documentale centralizzato e versionato, riferimenti puntuali alle evidenze, segnalazione delle fonti mancanti senza ricerca alternativa autonoma. |
+| D03 | C | Memoria comune e individuale persistente, lettura reciproca autorizzata, scrittura limitata alla propria memoria; distinguere evidenze, ipotesi, interpretazioni e decisioni umane. La memoria non è autoritativa per il calcolo. |
+| D04 | C | Attivazione ibrida periodica, su evento, su richiesta e per audit; coda persistente centrale con priorità, dipendenze, stato, recupero e tracciabilità. Nessun requisito di esecuzione continua del modello. |
+| D05 | C | Comunicazione diretta governata tramite bus persistente e tracciato; richieste correlate alle attività, mittente, destinatario, evidenze ed esiti; coordinatore controlla duplicazioni, cicli e conflitti. |
+| D06 | C | Bootstrap sistematico per dominio con priorità funzionali e mappa delle lacune; stessa infrastruttura per bootstrap e manutenzione, sempre con revisione umana. |
+| D07 | C | Proposte atomiche versionate componibili in pacchetti coerenti; fonte puntuale, motivazione, decorrenza, baseline, diff, dipendenze, impatti, test e incertezze. Revisione singola o collettiva, attivazione coerente e nuova approvazione per variazioni sostanziali. |
+| D08 | C | Controlli deterministici obbligatori e revisione agentica indipendente; profondità adattiva in base al rischio, specialisti ulteriori ed escalation umana. Consenso tra modelli non prova correttezza normativa. |
+| D09 | C | Ruoli e politiche di approvazione configurabili per dominio e rischio, anche con un solo revisore iniziale; assegnazione, notifiche, dialogo con gli agenti, rinvio, rifiuto, approvazione singola o collettiva e audit. Nessuna approvazione definitiva agentica. |
+| D10 | C | Pubblicazione e attivazione immediate, pianificate, periodiche o straordinarie; snapshot immutabili con manifest, hash e approvazioni; rollback autorizzato e verificato rispetto all'applicabilità normativa, senza cancellare la storia. |
+| D11 | C | Architettura modulare ibrida: contratti, dati e governance sotto controllo OpenBusta; framework e modelli sostituibili tramite interfacce. Agent Registry con missione, fonti, modello, fallback, prompt versionato, strumenti autorizzati e budget. Scelta delle librerie tramite benchmark. |
+| D12 | C | Allocazione adattiva delle risorse entro limiti globali, individuali e per attività autorizzati; misure di consumo, costo e prestazioni, routing, caching compatibile, priorità, circuit breaker e notifiche. Non aumentare autonomamente i limiti né eludere controlli obbligatori. |
+| D13 | C | Coverage Registry multidimensionale: copertura normativa, funzionale, contrattuale, temporale, documentale, dei test e delle approvazioni. Perimetro e denominatore espliciti, valore indeterminato se ignoto; usare lacune per pianificazione e dichiarare scenari supportati, parziali o non supportati senza produrre risultati ingannevoli. |
+
+**Incrementi proposti (ordine tecnico da verificare):**
+1. Contratti e registri di fonti, agenti, attività ed evidenze; archivio sintetico e controlli di accesso.
+2. Coda persistente, memoria e comunicazione governata; adattatori per modelli simulati e limiti di risorse.
+3. Proposte e pacchetti immutabili, validazione tecnica e revisione indipendente simulata, integrazione graduale con AP-001/002.
+4. Politiche di autorizzazione, approvazione umana, audit e pubblicazione/attivazione atomica con rollback controllato.
+5. Coverage Registry, bootstrap e manutenzione su perimetro esplicito; metriche e prove end-to-end sintetiche.
+
+Questi incrementi non anticipano il portale funzionale AP-003. Fonti concrete, criteri giuridici, politiche esatte di rischio e autorizzazione, budget, tecnologie e formato fisico degli artefatti rimangono da specificare e verificare. Test di isolamento, autorizzazioni, idempotenza, errori di acquisizione, esaurimento budget, cicli di comunicazione, revisione indipendente, approvazioni e rollback; nessun corpus reale implicito.
+
 ## Sequenza di lavoro proposta
 
 1. Definire il DSL simbolico, il parser, l'AST derivato e i contratti dei registri; confrontare le librerie candidate, conservando compatibilità e comportamento fail-closed.
 2. Implementare e collaudare un insieme minimo di operatori, un Function Registry testabile autonomamente e un Symbol Registry tipizzato con binding agli input, ai parametri esistenti e ai risultati dichiarati, su casi sintetici.
 3. Prototipare il grafo di dipendenze su poche regole sintetiche ricavandolo dai riferimenti validati; verificare produttori, consumatori e analisi di impatto.
-4. Definire selezione normativa, conflitti e deroghe con revisione professionale prima di estendere il perimetro; progettare il workflow AP-004 in parallelo e prototipare il confine con artefatti sintetici versionati.
+4. Definire selezione normativa, conflitti e deroghe con revisione professionale prima di estendere il perimetro; specificare i contratti e implementare progressivamente il workflow AP-004 concordato in parallelo e prototipare il confine con artefatti sintetici versionati.
 5. Presentare nel portale di avanzamento stato, prove e limiti di ogni proposta, senza ampliarne lo scopo.
 6. Consolidare il backend: stabilizzare contratti di integrazione, rappresentazione e tracciabilità delle regole e dei risultati, packaging e test di regressione.
 7. Solo dopo tale consolidamento, pianificare e sviluppare il portale funzionale separato (AP-003).
