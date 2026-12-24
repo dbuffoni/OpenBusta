@@ -54,6 +54,16 @@
       "date": "2026-12-22",
       "text": "Concordato il catalogo dei simboli: ogni termine delle formule avrà un significato, un tipo, un'unità e una provenienza verificabili. Allineate AP-001/002/003/004: controllo automatico dei riferimenti, ricostruzione delle dipendenze, consultazione dei cataloghi nel futuro portale e revisione delle nuove definizioni proposte dagli agenti. Aggiornata la roadmap; nessuna modifica eseguibile, nessuna nuova copertura normativa o variazione del catalogo dei test.",
       "evidence": "docs/architecture-proposals.md"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "Consolidamento del registro: un coefficiente non interpretabile come numero viene rifiutato con un errore di validazione esplicito. Aggiunto un caso sintetico; verifica CI richiesta. Roadmap, copertura funzionale e decisioni invariate: nessuna nuova regola o scelta architetturale.",
+      "evidence": "tests/test_parameters.py"
+    },
+    {
+      "date": "2026-12-24",
+      "text": "Riconciliato il diario di AP-004 con gli aggiornamenti integrati in main (PR #9). Conservate entrambe le evoluzioni, roadmap, copertura e decisioni; nessuna modifica funzionale aggiuntiva. Verifica CI richiesta.",
+      "evidence": "https://github.com/dbuffoni/OpenBusta/pull/8"
     }
   ],
   "roadmap": [
