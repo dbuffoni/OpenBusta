@@ -1,6 +1,6 @@
 """Bitemporal synthetic parameter registry; no statutory values."""
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from .engine import instant, active
 
 
@@ -19,7 +19,11 @@ class Parameter:
         if not all(isinstance(x, str) and x.strip()
                    for x in (self.key, self.version, self.value, self.source)):
             raise ValueError("Nonempty strings required")
-        if not Decimal(self.value).is_finite():
+        try:
+            number = Decimal(self.value)
+        except InvalidOperation as exc:
+            raise ValueError("Invalid decimal parameter") from exc
+        if not number.is_finite():
             raise ValueError("Finite decimal required")
         for start, end in ((self.valid_from, self.valid_to),
                            (self.known_from, self.known_to)):

@@ -49,3 +49,7 @@ class ParameterTests(unittest.TestCase):
     def test_naive_timestamp(self):
         with self.assertRaises(ValueError):
             self.registry.resolve("synthetic.rate", "2026-01-01", START)
+
+    def test_malformed_decimal(self):
+        with self.assertRaisesRegex(ValueError, "Invalid decimal parameter"):
+            replace(self.old, value="not-a-number")
