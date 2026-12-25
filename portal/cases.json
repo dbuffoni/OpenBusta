@@ -250,5 +250,71 @@
     "Formula in bozza",
     "Stato draft",
     "Calcolo rifiutato"
+  ],
+  "test_catalog_graph.CatalogGraphTests.test_function_catalog": [
+    "Calcoli",
+    "Funzioni e arrotondamento",
+    "2,345 a due decimali; limite 0–5",
+    "2,34; 5; intervallo invertito rifiutato"
+  ],
+  "test_catalog_graph.CatalogGraphTests.test_condition_lazy": [
+    "Calcoli",
+    "Condizione selettiva",
+    "5 se 1<2, altrimenti divisione per zero",
+    "5; confronto isolato rifiutato"
+  ],
+  "test_catalog_graph.CatalogGraphTests.test_version_isolation": [
+    "Calcoli",
+    "Compatibilità DSL",
+    "Funzione e condizione v2 in DSL v1",
+    "Rifiuto"
+  ],
+  "test_catalog_graph.CatalogGraphTests.test_type_and_rounding_rejected": [
+    "Calcoli",
+    "Tipi e precisione",
+    "Booleano in somma, decimali frazionari, condizione numerica",
+    "Rifiuto"
+  ],
+  "test_catalog_graph.CatalogGraphTests.test_symbol_catalog_rejection": [
+    "Calcoli",
+    "Catalogo simboli",
+    "Duplicato e sorgente discordante",
+    "Rifiuto"
+  ],
+  "test_catalog_graph.CatalogGraphTests.test_graph_order_and_trace": [
+    "Calcoli",
+    "Calcolo multiregola",
+    "Base 100 e due regole in ordine inverso",
+    "10,0 e 10,12; traccia e ordine stabile"
+  ],
+  "test_catalog_graph.CatalogGraphTests.test_impact": [
+    "Calcoli",
+    "Analisi impatto",
+    "Modifica della prima regola",
+    "Entrambe coinvolte"
+  ],
+  "test_catalog_graph.CatalogGraphTests.test_missing_producer": [
+    "Calcoli",
+    "Produttore mancante",
+    "Solo regola dipendente",
+    "Rifiuto"
+  ],
+  "test_catalog_graph.CatalogGraphTests.test_duplicate_producer": [
+    "Calcoli",
+    "Produttori concorrenti",
+    "Due regole per subtotal",
+    "Rifiuto"
+  ],
+  "test_catalog_graph.CatalogGraphTests.test_cycle": [
+    "Calcoli",
+    "Dipendenza circolare",
+    "Due regole reciprocamente dipendenti",
+    "Rifiuto"
+  ],
+  "test_catalog_graph.CatalogGraphTests.test_temporal_selection": [
+    "Calcoli",
+    "Selezione temporale",
+    "Produttore scaduto",
+    "Rifiuto"
   ]
 }

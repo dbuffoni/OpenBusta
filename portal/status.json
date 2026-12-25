@@ -74,6 +74,11 @@
       "date": "2026-12-25",
       "text": "Proposto il primo interprete di formule simboliche sintetiche: aritmetica decimale, minimo, massimo, valore assoluto, simboli dichiarati e parametri storici tracciati. Aggiunti 12 test e catalogo; verifica CI richiesta. Nessuna nuova copertura normativa.",
       "evidence": "openbusta/expressions.py"
+    },
+    {
+      "date": "2026-12-25",
+      "text": "Proposti cinque incrementi dipendenti dalla PR #11 già verificata: cataloghi di funzioni e simboli, DSL v2 con confronti e arrotondamento, grafo e calcolo multiregola sintetico. Aggiunti 11 test; CI richiesta. Nessuna nuova copertura normativa.",
+      "evidence": "openbusta/graph.py"
     }
   ],
   "roadmap": [
@@ -84,7 +89,7 @@
     ],
     [
       "2 · Linguaggio delle regole ed espressioni (AP-001)",
-      "Primo incremento proposto; verifica in PR",
+      "Prototipo DSL v2 in revisione",
       "Definire espressioni simboliche leggibili nei JSON, parser e validazione; confrontare librerie esistenti. Introdurre un catalogo di funzioni matematiche e di calcolo riutilizzabili, versionate e testabili singolarmente. Verificare precisione, condizioni, scaglioni, arrotondamenti e riferimenti. Definire anche il catalogo dei simboli: significato, tipo, unità e origine di ogni dato, parametro o risultato richiamabile nelle formule; verificare i riferimenti senza duplicare i valori normativi."
     ],
     [
@@ -99,7 +104,7 @@
     ],
     [
       "5 · Orchestrazione e composizione del cedolino (AP-002)",
-      "Proposta, da pianificare",
+      "Prototipo multiregola in revisione",
       "Combinare regole con dipendenze esplicite, selezionare quelle applicabili, motivare i risultati, gestire conflitti esplicitamente e produrre un prospetto di calcolo riproducibile. Ricavare i collegamenti dalle formule e dalle condizioni, controllare che ogni voce provenga da una sorgente univoca e individuare le voci influenzate dalle modifiche."
     ],
     [
@@ -153,6 +158,12 @@
       "Formule simboliche sintetiche",
       "Proposto in PR",
       "Aritmetica decimale e tre funzioni, riferimenti a input e parametri versionati; nessuna norma reale.",
+      "Calcoli"
+    ],
+    [
+      "Calcolo multiregola sintetico",
+      "Proposto in PR",
+      "Ordine deterministico, dipendenze, rifiuto cicli e ambiguità; nessuna precedenza normativa.",
       "Calcoli"
     ]
   ],

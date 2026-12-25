@@ -181,6 +181,71 @@
               }
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation",
+            "dsl_version",
+            "expression",
+            "symbols"
+          ],
+          "properties": {
+            "operation": {
+              "const": "expression"
+            },
+            "dsl_version": {
+              "const": "2"
+            },
+            "expression": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "symbols": {
+              "type": "object",
+              "maxProperties": 128,
+              "propertyNames": {
+                "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "parameter_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "derived_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "oneOf": [
+                  {
+                    "required": [
+                      "input"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "parameter_ref"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "derived_ref"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
         }
       ]
     },
@@ -216,6 +281,10 @@
         "approved",
         "requires_human_interpretation"
       ]
+    },
+    "output": {
+      "type": "string",
+      "minLength": 1
     }
   },
   "$defs": {

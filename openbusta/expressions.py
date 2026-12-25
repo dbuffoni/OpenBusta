@@ -2,29 +2,21 @@
 import ast
 import re
 from decimal import Decimal, DecimalException, Context, localcontext, ROUND_HALF_EVEN
-from types import MappingProxyType
+from .functions import FUNCTIONS, FUNCTION_CATALOG, CONTEXT
 
 VERSION = "1"
 _NUMBER = re.compile(r"-?[0-9]+(?:\.[0-9]+)?\Z")
 _NAME = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
-_CONTEXT = Context(prec=50, rounding=ROUND_HALF_EVEN, Emin=-999, Emax=999)
+_CONTEXT = CONTEXT
 
 def decimal_value(raw):
     if not isinstance(raw, str) or len(raw) > 100 or not _NUMBER.fullmatch(raw):
         raise ValueError("Bounded decimal string required")
     return Decimal(raw)
 
-FUNCTIONS = MappingProxyType({"min": (2, min), "max": (2, max), "abs": (1, abs)})
-FUNCTION_CATALOG = MappingProxyType({
-    name: MappingProxyType({"version": VERSION, "arity": arity,
-                            "type": "decimal", "description": description})
-    for name, arity, description in (
-        ("min", 2, "Minimum of two decimals"),
-        ("max", 2, "Maximum of two decimals"),
-        ("abs", 1, "Absolute value of a decimal"))
-})
-
-def compile_expression(source):
+def compile_expression(source, version="1"):
+    if version not in ("1", "2"):
+        raise ValueError("Unknown DSL version")
     if not isinstance(source, str) or not source or len(source) > 1024:
         raise ValueError("Invalid expression length")
     try:
@@ -52,17 +44,46 @@ def compile_expression(source):
         if isinstance(node, ast.BinOp) and type(node.op) in (ast.Add, ast.Sub, ast.Mult, ast.Div):
             return ("binary", type(node.op), compile_node(node.left, depth+1),
                     compile_node(node.right, depth+1))
+        if version == "2" and isinstance(node, ast.IfExp):
+            condition = compile_node(node.test, depth+1)
+            yes, no = compile_node(node.body, depth+1), compile_node(node.orelse, depth+1)
+            if condition[0] != "compare" or yes[0] == "compare" or no[0] == "compare":
+                raise ValueError("Condition requires comparison and decimal branches")
+            return ("if", condition, yes, no)
+        if version == "2" and isinstance(node, ast.Compare) and len(node.ops) == 1:
+            if type(node.ops[0]) not in (ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.Eq, ast.NotEq):
+                raise ValueError("Unsupported comparison")
+            return ("compare", type(node.ops[0]), compile_node(node.left, depth+1),
+                    compile_node(node.comparators[0], depth+1))
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             name = node.func.id
-            if name not in FUNCTIONS or node.keywords or len(node.args) != FUNCTIONS[name][0]:
+            if (version == "1" and name not in ("min", "max", "abs")) or name not in FUNCTIONS or node.keywords or len(node.args) != FUNCTIONS[name][0]:
                 raise ValueError("Unknown function or invalid signature")
             return ("call", name, tuple(compile_node(arg, depth+1) for arg in node.args))
         raise ValueError("Unsupported expression construct")
 
-    return compile_node(tree), frozenset(names)
+    compiled = compile_node(tree)
+    def check(node, expected="decimal"):
+        kind = node[0]
+        if (kind == "compare") != (expected == "boolean"):
+            raise ValueError("Expression type mismatch")
+        if kind in ("binary", "compare"):
+            check(node[2])
+            check(node[3])
+        elif kind == "unary":
+            check(node[2])
+        elif kind == "call":
+            for arg in node[2]:
+                check(arg)
+        elif kind == "if":
+            check(node[1], "boolean")
+            check(node[2])
+            check(node[3])
+    check(compiled)
+    return compiled, frozenset(names)
 
-def evaluate_expression(source, bindings):
-    tree, names = compile_expression(source)
+def evaluate_expression(source, bindings, version="1"):
+    tree, names = compile_expression(source, version)
     if set(bindings) != names:
         raise ValueError("Expression bindings must match references exactly")
     values = {name: decimal_value(raw) for name, raw in bindings.items()}
@@ -76,6 +97,13 @@ def evaluate_expression(source, bindings):
         if kind == "unary":
             value = run(node[2])
             return +value if node[1] is ast.UAdd else -value
+        if kind == "if":
+            return run(node[2] if run(node[1]) else node[3])
+        if kind == "compare":
+            from operator import lt, le, gt, ge, eq, ne
+            ops = {ast.Lt: lt, ast.LtE: le, ast.Gt: gt, ast.GtE: ge,
+                   ast.Eq: eq, ast.NotEq: ne}
+            return ops[node[1]](run(node[2]), run(node[3]))
         if kind == "call":
             return FUNCTIONS[node[1]][1](*(run(arg) for arg in node[2]))
         left, right = run(node[2]), run(node[3])
