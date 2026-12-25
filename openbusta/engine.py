@@ -20,7 +20,7 @@ def active(interval, at):
     return start <= at and (end is None or at < end)
 
 
-def evaluate(rule, facts, valid_at, known_at, *, registry=None):
+def evaluate(rule, facts, valid_at, known_at, *, registry=None, symbols=None, derived=None):
     validate_rule(rule)
     if rule["status"] != "synthetic" or rule["defeated_by"]:
         raise ValueError("Unsupported rule or override")
@@ -31,7 +31,7 @@ def evaluate(rule, facts, valid_at, known_at, *, registry=None):
             raise ValueError("Scope mismatch or missing fact")
     body = rule["body"]
     if body["operation"] == "expression":
-        return _evaluate_symbolic(rule, facts, valid_at, known_at, registry)
+        return _evaluate_symbolic(rule, facts, valid_at, known_at, registry, symbols, derived)
     if body["operation"] != "multiply":
         raise ValueError("Unsupported operation")
     raw = facts[body["input"]]
@@ -57,15 +57,25 @@ def evaluate(rule, facts, valid_at, known_at, *, registry=None):
         result = amount * rate
     return {"rule_id": rule["id"], "version": rule["version"], "valid_at": valid_at, "known_at": known_at, "input": raw, "parameter": rate_value, "result": str(result), **parameter_trace}
 
-def _evaluate_symbolic(rule, facts, valid_at, known_at, registry):
+def _evaluate_symbolic(rule, facts, valid_at, known_at, registry, symbols, derived):
     body = rule["body"]
-    _, names = compile_expression(body["expression"])
+    version = body["dsl_version"]
+    _, names = compile_expression(body["expression"], version)
+    if version == "2" and symbols is None:
+        raise ValueError("Symbol registry required for DSL v2")
     if set(body["symbols"]) != names:
         raise ValueError("Symbol declarations must match expression references")
     values, trace = {}, {}
     for name in sorted(names):
         symbol = body["symbols"][name]
-        if "input" in symbol:
+        definition = symbols.validate_binding(name, symbol) if symbols is not None else None
+        if "derived_ref" in symbol:
+            key = symbol["derived_ref"]
+            if derived is None or key not in derived:
+                raise ValueError("Missing derived symbol: " + name)
+            values[name] = derived[key]
+            trace[name] = {"derived_ref": key, "value": values[name]}
+        elif "input" in symbol:
             key = symbol["input"]
             if key not in facts:
                 raise ValueError("Missing input symbol: " + name)
@@ -80,8 +90,12 @@ def _evaluate_symbolic(rule, facts, valid_at, known_at, registry):
                            "parameter_version": parameter.version,
                            "parameter_source": parameter.source,
                            "value": parameter.value}
-    result = evaluate_expression(body["expression"], values)
+        if definition is not None:
+            symbols.validate_value(name, values[name])
+            trace[name].update({"symbol_version": definition.version, "unit": definition.unit})
+    result = evaluate_expression(body["expression"], values, version)
     return {"rule_id": rule["id"], "version": rule["version"],
             "valid_at": valid_at, "known_at": known_at,
-            "expression": body["expression"], "dsl_version": VERSION,
-            "symbols": trace, "result": str(result)}
+            "expression": body["expression"], "dsl_version": version,
+            "symbols": trace, "result": str(result),
+            **({"symbol_catalog_version": symbols.version} if symbols is not None else {})}

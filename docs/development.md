@@ -26,3 +26,24 @@ The per-rule symbol declarations and function metadata are a first contract,
 not yet a global versioned catalog with units or a full type system.
 Conditions, comparisons, explicit rounding, dependency orchestration,
 expression golden-test schema and parser comparison remain follow-up work.
+
+## DSL v2 and synthetic rule graph
+
+The new DSL version is explicit; v1 retains its previous allowed syntax.
+V2 adds a single decimal comparison in a conditional expression
+(e.g. 10 if base > 0 else 0), lazy branches, clamp and round_amount
+with half-even rounding and integer scale 0–12. Comparisons are boolean,
+not decimal operands. Function metadata is separate from the interpreter.
+The SymbolRegistry supplies immutable definitions of decimal symbols,
+categories, source, unit, description and version; v2 bindings must match.
+Units are traced metadata, not dimensional arithmetic checks yet.
+Derived outputs use output on the rule and derived_ref in bindings.
+The orchestrator selects applicable synthetic v2 rules, derives edges
+from validated references (including conditional branches), rejects
+missing/duplicate producers and cycles, and executes in deterministic
+topological order. Transitive impact is available from the dependency map.
+All required producers must be present in the supplied scenario; no
+automatic normative precedence, no partial-result success. Catalog
+persistence, snapshot hashes, richer types, unit algebra, complete
+function coverage and parser benchmarking remain open.
+PR #11 is integrated in main; this replacement for closed PR #12 targets main directly.
