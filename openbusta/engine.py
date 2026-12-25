@@ -1,6 +1,7 @@
 """Synthetic-only deterministic prototype, not a payroll calculator."""
 from datetime import datetime
 from .validation import validate_rule
+from .expressions import compile_expression, evaluate_expression, VERSION
 from decimal import Decimal, localcontext, ROUND_HALF_EVEN
 
 
@@ -29,6 +30,8 @@ def evaluate(rule, facts, valid_at, known_at, *, registry=None):
         if facts.get(key) != value:
             raise ValueError("Scope mismatch or missing fact")
     body = rule["body"]
+    if body["operation"] == "expression":
+        return _evaluate_symbolic(rule, facts, valid_at, known_at, registry)
     if body["operation"] != "multiply":
         raise ValueError("Unsupported operation")
     raw = facts[body["input"]]
@@ -53,3 +56,32 @@ def evaluate(rule, facts, valid_at, known_at, *, registry=None):
         ctx.rounding = ROUND_HALF_EVEN
         result = amount * rate
     return {"rule_id": rule["id"], "version": rule["version"], "valid_at": valid_at, "known_at": known_at, "input": raw, "parameter": rate_value, "result": str(result), **parameter_trace}
+
+def _evaluate_symbolic(rule, facts, valid_at, known_at, registry):
+    body = rule["body"]
+    _, names = compile_expression(body["expression"])
+    if set(body["symbols"]) != names:
+        raise ValueError("Symbol declarations must match expression references")
+    values, trace = {}, {}
+    for name in sorted(names):
+        symbol = body["symbols"][name]
+        if "input" in symbol:
+            key = symbol["input"]
+            if key not in facts:
+                raise ValueError("Missing input symbol: " + name)
+            values[name] = facts[key]
+            trace[name] = {"input": key, "value": values[name]}
+        else:
+            if registry is None:
+                raise ValueError("Parameter registry required")
+            parameter = registry.resolve(symbol["parameter_ref"], valid_at, known_at)
+            values[name] = parameter.value
+            trace[name] = {"parameter_ref": parameter.key,
+                           "parameter_version": parameter.version,
+                           "parameter_source": parameter.source,
+                           "value": parameter.value}
+    result = evaluate_expression(body["expression"], values)
+    return {"rule_id": rule["id"], "version": rule["version"],
+            "valid_at": valid_at, "known_at": known_at,
+            "expression": body["expression"], "dsl_version": VERSION,
+            "symbols": trace, "result": str(result)}

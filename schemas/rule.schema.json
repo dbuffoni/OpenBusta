@@ -89,38 +89,98 @@
       }
     },
     "body": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "operation",
-        "input"
-      ],
-      "properties": {
-        "operation": {
-          "const": "multiply"
-        },
-        "input": {
-          "type": "string"
-        },
-        "parameter": {
-          "type": "string",
-          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
-        },
-        "parameter_ref": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
       "oneOf": [
         {
+          "type": "object",
+          "additionalProperties": false,
           "required": [
-            "parameter"
+            "operation",
+            "input"
+          ],
+          "properties": {
+            "operation": {
+              "const": "multiply"
+            },
+            "input": {
+              "type": "string"
+            },
+            "parameter": {
+              "type": "string",
+              "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+            },
+            "parameter_ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "parameter"
+              ]
+            },
+            {
+              "required": [
+                "parameter_ref"
+              ]
+            }
           ]
         },
         {
+          "type": "object",
+          "additionalProperties": false,
           "required": [
-            "parameter_ref"
-          ]
+            "operation",
+            "dsl_version",
+            "expression",
+            "symbols"
+          ],
+          "properties": {
+            "operation": {
+              "const": "expression"
+            },
+            "dsl_version": {
+              "const": "1"
+            },
+            "expression": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "symbols": {
+              "type": "object",
+              "maxProperties": 128,
+              "propertyNames": {
+                "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "parameter_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "oneOf": [
+                  {
+                    "required": [
+                      "input"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "parameter_ref"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
         }
       ]
     },

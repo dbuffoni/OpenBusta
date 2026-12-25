@@ -178,5 +178,77 @@
     "Valore numerico malformato",
     "Testo not-a-number al posto del coefficiente",
     "Parametro rifiutato con errore di validazione"
+  ],
+  "test_expressions.ExpressionTests.test_exact_decimal": [
+    "Calcoli",
+    "Precisione decimale",
+    "0,1 + 0,2",
+    "0,3 esatto"
+  ],
+  "test_expressions.ExpressionTests.test_precedence_and_functions": [
+    "Calcoli",
+    "Formula composta",
+    "Base 100, soglia 20, coefficiente 0,10 e valore assoluto di -2",
+    "10"
+  ],
+  "test_expressions.ExpressionTests.test_references": [
+    "Calcoli",
+    "Riferimenti e firme",
+    "min(x,y)+x",
+    "Riferimenti x,y; due argomenti"
+  ],
+  "test_expressions.ExpressionTests.test_reject_constructs": [
+    "Calcoli",
+    "Sintassi non autorizzata",
+    "Attributi, import, potenze, booleani, notazione scientifica e firme errate",
+    "Espressioni rifiutate"
+  ],
+  "test_expressions.ExpressionTests.test_bounds": [
+    "Calcoli",
+    "Limiti di complessità",
+    "Formula lunga o molto annidata",
+    "Espressioni rifiutate"
+  ],
+  "test_expressions.ExpressionTests.test_invalid_bindings": [
+    "Calcoli",
+    "Valori mancanti o invalidi",
+    "NaN, numero non stringa, simboli mancanti o extra",
+    "Calcolo rifiutato"
+  ],
+  "test_expressions.ExpressionTests.test_division_and_context": [
+    "Calcoli",
+    "Divisione e precisione",
+    "1/0 e 1/8 con contesto esterno alterato",
+    "Errore e 0,125"
+  ],
+  "test_expressions.SymbolicRuleTests.test_revision_and_trace": [
+    "Calcoli",
+    "Formula con parametro storico",
+    "Base 100, soglia 20, coefficienti 0,10 e 0,12",
+    "8,00 e 9,60 con versione e fonte"
+  ],
+  "test_expressions.SymbolicRuleTests.test_missing_input_or_registry": [
+    "Calcoli",
+    "Dati o registro mancanti",
+    "Importo assente o registro non fornito",
+    "Calcolo rifiutato"
+  ],
+  "test_expressions.SymbolicRuleTests.test_unknown_symbol": [
+    "Calcoli",
+    "Simbolo sconosciuto",
+    "Riferimento non dichiarato",
+    "Calcolo rifiutato"
+  ],
+  "test_expressions.SymbolicRuleTests.test_invalid_schema": [
+    "Calcoli",
+    "Binding ambiguo",
+    "Input e parametro nello stesso simbolo",
+    "Scheda rifiutata"
+  ],
+  "test_expressions.SymbolicRuleTests.test_draft_rejected": [
+    "Calcoli",
+    "Formula in bozza",
+    "Stato draft",
+    "Calcolo rifiutato"
   ]
 }
