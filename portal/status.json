@@ -69,6 +69,11 @@
       "date": "2026-12-24",
       "text": "Concordate tutte le 13 decisioni AP-004: fonti autorizzate, agenti coordinati, memoria, attività e collaborazione tracciate, costruzione e manutenzione, validazione, approvazioni, versioni, modelli, costi e misurazione delle lacune. Definiti incrementi proposti; nessuna modifica eseguibile o nuova copertura normativa, catalogo dei test invariato. Verifiche CI richieste.",
       "evidence": "docs/architecture-proposals.md"
+    },
+    {
+      "date": "2026-12-25",
+      "text": "Proposto il primo interprete di formule simboliche sintetiche: aritmetica decimale, minimo, massimo, valore assoluto, simboli dichiarati e parametri storici tracciati. Aggiunti 12 test e catalogo; verifica CI richiesta. Nessuna nuova copertura normativa.",
+      "evidence": "openbusta/expressions.py"
     }
   ],
   "roadmap": [
@@ -79,7 +84,7 @@
     ],
     [
       "2 · Linguaggio delle regole ed espressioni (AP-001)",
-      "Proposta, da pianificare",
+      "Primo incremento proposto; verifica in PR",
       "Definire espressioni simboliche leggibili nei JSON, parser e validazione; confrontare librerie esistenti. Introdurre un catalogo di funzioni matematiche e di calcolo riutilizzabili, versionate e testabili singolarmente. Verificare precisione, condizioni, scaglioni, arrotondamenti e riferimenti. Definire anche il catalogo dei simboli: significato, tipo, unità e origine di ogni dato, parametro o risultato richiamabile nelle formule; verificare i riferimenti senza duplicare i valori normativi."
     ],
     [
@@ -143,6 +148,12 @@
       "Non coperto",
       "Nessun calcolo retributivo reale validato; non utilizzare il prototipo per paghe.",
       ""
+    ],
+    [
+      "Formule simboliche sintetiche",
+      "Proposto in PR",
+      "Aritmetica decimale e tre funzioni, riferimenti a input e parametri versionati; nessuna norma reale.",
+      "Calcoli"
     ]
   ],
   "issues": [
