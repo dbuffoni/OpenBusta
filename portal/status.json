@@ -79,6 +79,11 @@
       "date": "2026-12-25",
       "text": "Proposti cinque incrementi dipendenti dalla PR #11 già verificata: cataloghi di funzioni e simboli, DSL v2 con confronti e arrotondamento, grafo e calcolo multiregola sintetico. Aggiunti 11 test; CI richiesta. Nessuna nuova copertura normativa.",
       "evidence": "openbusta/graph.py"
+    },
+    {
+      "date": "2026-12-25",
+      "text": "Prima CI: 53 test, quattro errori dovuti alla firma interna non aggiornata dell'interprete. Corretta la firma senza cambiare i test o le attese; nuova CI richiesta.",
+      "evidence": "https://github.com/dbuffoni/OpenBusta/actions/runs/51797818023"
     }
   ],
   "roadmap": [

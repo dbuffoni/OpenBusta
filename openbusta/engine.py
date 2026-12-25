@@ -57,7 +57,7 @@ def evaluate(rule, facts, valid_at, known_at, *, registry=None, symbols=None, de
         result = amount * rate
     return {"rule_id": rule["id"], "version": rule["version"], "valid_at": valid_at, "known_at": known_at, "input": raw, "parameter": rate_value, "result": str(result), **parameter_trace}
 
-def _evaluate_symbolic(rule, facts, valid_at, known_at, registry):
+def _evaluate_symbolic(rule, facts, valid_at, known_at, registry, symbols, derived):
     body = rule["body"]
     version = body["dsl_version"]
     _, names = compile_expression(body["expression"], version)
