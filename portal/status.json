@@ -84,6 +84,11 @@
       "date": "2026-12-25",
       "text": "Prima CI: 53 test, quattro errori dovuti alla firma interna non aggiornata dell'interprete. Corretta la firma senza cambiare i test o le attese; nuova CI richiesta.",
       "evidence": "https://github.com/dbuffoni/OpenBusta/actions/runs/51797818023"
+    },
+    {
+      "date": "2026-12-25",
+      "text": "Recuperata la PR #12 chiusa senza merge dopo integrazione della #11. Riproposti gli stessi cinque incrementi direttamente verso main, senza modifiche funzionali; CI precedente superata, nuova verifica richiesta. Roadmap, copertura e catalogo dei test invariati.",
+      "evidence": "https://github.com/dbuffoni/OpenBusta/pull/12"
     }
   ],
   "roadmap": [

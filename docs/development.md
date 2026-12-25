@@ -46,4 +46,4 @@ All required producers must be present in the supplied scenario; no
 automatic normative precedence, no partial-result success. Catalog
 persistence, snapshot hashes, richer types, unit algebra, complete
 function coverage and parser benchmarking remain open.
-This PR depends on PR #11 (green CI); review and merge that PR first.
+PR #11 is integrated in main; this replacement for closed PR #12 targets main directly.
