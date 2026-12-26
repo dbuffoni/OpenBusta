@@ -15,7 +15,7 @@ def decimal_value(raw):
     return Decimal(raw)
 
 def compile_expression(source, version="1"):
-    if version not in ("1", "2"):
+    if version not in ("1", "2", "3"):
         raise ValueError("Unknown DSL version")
     if not isinstance(source, str) or not source or len(source) > 1024:
         raise ValueError("Invalid expression length")
@@ -44,20 +44,20 @@ def compile_expression(source, version="1"):
         if isinstance(node, ast.BinOp) and type(node.op) in (ast.Add, ast.Sub, ast.Mult, ast.Div):
             return ("binary", type(node.op), compile_node(node.left, depth+1),
                     compile_node(node.right, depth+1))
-        if version == "2" and isinstance(node, ast.IfExp):
+        if version in ("2", "3") and isinstance(node, ast.IfExp):
             condition = compile_node(node.test, depth+1)
             yes, no = compile_node(node.body, depth+1), compile_node(node.orelse, depth+1)
             if condition[0] != "compare" or yes[0] == "compare" or no[0] == "compare":
                 raise ValueError("Condition requires comparison and decimal branches")
             return ("if", condition, yes, no)
-        if version == "2" and isinstance(node, ast.Compare) and len(node.ops) == 1:
+        if version in ("2", "3") and isinstance(node, ast.Compare) and len(node.ops) == 1:
             if type(node.ops[0]) not in (ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.Eq, ast.NotEq):
                 raise ValueError("Unsupported comparison")
             return ("compare", type(node.ops[0]), compile_node(node.left, depth+1),
                     compile_node(node.comparators[0], depth+1))
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             name = node.func.id
-            if (version == "1" and name not in ("min", "max", "abs")) or name not in FUNCTIONS or node.keywords or len(node.args) != FUNCTIONS[name][0]:
+            if (version == "1" and name not in ("min", "max", "abs")) or (version != "3" and name in ("prorata", "progressive_two")) or name not in FUNCTIONS or node.keywords or len(node.args) != FUNCTIONS[name][0]:
                 raise ValueError("Unknown function or invalid signature")
             return ("call", name, tuple(compile_node(arg, depth+1) for arg in node.args))
         raise ValueError("Unsupported expression construct")

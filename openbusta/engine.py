@@ -2,6 +2,7 @@
 from datetime import datetime
 from .validation import validate_rule
 from .expressions import compile_expression, evaluate_expression, VERSION
+from .units import validate_dimensions
 from decimal import Decimal, localcontext, ROUND_HALF_EVEN
 
 
@@ -61,8 +62,9 @@ def _evaluate_symbolic(rule, facts, valid_at, known_at, registry, symbols, deriv
     body = rule["body"]
     version = body["dsl_version"]
     _, names = compile_expression(body["expression"], version)
-    if version == "2" and symbols is None:
-        raise ValueError("Symbol registry required for DSL v2")
+    if version in ("2", "3") and symbols is None:
+        raise ValueError("Symbol registry required")
+    output_unit = validate_dimensions(rule, symbols) if version == "3" else None
     if set(body["symbols"]) != names:
         raise ValueError("Symbol declarations must match expression references")
     values, trace = {}, {}
@@ -98,4 +100,5 @@ def _evaluate_symbolic(rule, facts, valid_at, known_at, registry, symbols, deriv
             "valid_at": valid_at, "known_at": known_at,
             "expression": body["expression"], "dsl_version": version,
             "symbols": trace, "result": str(result),
-            **({"symbol_catalog_version": symbols.version} if symbols is not None else {})}
+            **({"symbol_catalog_version": symbols.version} if symbols is not None else {}),
+            **({"output_unit": output_unit} if output_unit is not None else {})}
