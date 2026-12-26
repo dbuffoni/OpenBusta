@@ -89,6 +89,11 @@
       "date": "2026-12-25",
       "text": "Recuperata la PR #12 chiusa senza merge dopo integrazione della #11. Riproposti gli stessi cinque incrementi direttamente verso main, senza modifiche funzionali; CI precedente superata, nuova verifica richiesta. Roadmap, copertura e catalogo dei test invariati.",
       "evidence": "https://github.com/dbuffoni/OpenBusta/pull/12"
+    },
+    {
+      "date": "2026-12-26",
+      "text": "Integrate PR #11 e #13 con CI verde; proposta DSL v3 con controllo statico delle unità, riproporzionamento e due scaglioni sintetici, controllo delle dipendenze e 15 nuovi test. Definiti obiettivi quotidiani funzionali significativi. CI nuova richiesta; nessuna copertura normativa reale.",
+      "evidence": "openbusta/units.py"
     }
   ],
   "roadmap": [
@@ -99,7 +104,7 @@
     ],
     [
       "2 · Linguaggio delle regole ed espressioni (AP-001)",
-      "Prototipo DSL v2 in revisione",
+      "DSL v2 integrato; v3 proposto",
       "Definire espressioni simboliche leggibili nei JSON, parser e validazione; confrontare librerie esistenti. Introdurre un catalogo di funzioni matematiche e di calcolo riutilizzabili, versionate e testabili singolarmente. Verificare precisione, condizioni, scaglioni, arrotondamenti e riferimenti. Definire anche il catalogo dei simboli: significato, tipo, unità e origine di ogni dato, parametro o risultato richiamabile nelle formule; verificare i riferimenti senza duplicare i valori normativi."
     ],
     [
@@ -114,7 +119,7 @@
     ],
     [
       "5 · Orchestrazione e composizione del cedolino (AP-002)",
-      "Prototipo multiregola in revisione",
+      "Prototipo multiregola integrato; controlli v3 proposti",
       "Combinare regole con dipendenze esplicite, selezionare quelle applicabili, motivare i risultati, gestire conflitti esplicitamente e produrre un prospetto di calcolo riproducibile. Ricavare i collegamenti dalle formule e dalle condizioni, controllare che ogni voce provenga da una sorgente univoca e individuare le voci influenzate dalle modifiche."
     ],
     [
@@ -166,14 +171,20 @@
     ],
     [
       "Formule simboliche sintetiche",
-      "Proposto in PR",
+      "Prototipo integrato",
       "Aritmetica decimale e tre funzioni, riferimenti a input e parametri versionati; nessuna norma reale.",
       "Calcoli"
     ],
     [
       "Calcolo multiregola sintetico",
-      "Proposto in PR",
+      "Prototipo integrato",
       "Ordine deterministico, dipendenze, rifiuto cicli e ambiguità; nessuna precedenza normativa.",
+      "Calcoli"
+    ],
+    [
+      "Unità e funzioni contabili",
+      "Proposto in PR",
+      "Controlli dimensionali v3, riproporzionamento e due scaglioni fittizi; nessuna normativa reale.",
       "Calcoli"
     ]
   ],
@@ -252,6 +263,11 @@
       "Decisione",
       "AP-004 — D01–D13",
       "Concordata la direzione architetturale completa per la manutenzione agentica, con fonti chiuse autorizzate, revisione umana obbligatoria e copertura misurabile. Nessuna implementazione né validazione normativa."
+    ],
+    [
+      "Decisione",
+      "Incrementi quotidiani significativi",
+      "Consegna di capacità funzionale coerente con criteri di accettazione, integrazione, regressioni e portale; nessuna sessione di sola analisi conteggiata come sviluppo."
     ]
   ]
 }

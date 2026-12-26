@@ -316,5 +316,95 @@
     "Selezione temporale",
     "Produttore scaduto",
     "Rifiuto"
+  ],
+  "test_units.UnitTests.test_rate_times_hours": [
+    "Calcoli",
+    "Tariffa per ore",
+    "EUR/ora × ore",
+    "EUR"
+  ],
+  "test_units.UnitTests.test_incompatible_add": [
+    "Calcoli",
+    "Somma incompatibile",
+    "EUR + ore",
+    "Rifiuto"
+  ],
+  "test_units.UnitTests.test_incompatible_comparison": [
+    "Calcoli",
+    "Confronto incompatibile",
+    "Ore confrontate con EUR",
+    "Rifiuto"
+  ],
+  "test_units.UnitTests.test_incompatible_branch": [
+    "Calcoli",
+    "Rami incompatibili",
+    "Ramo EUR e ramo ore",
+    "Rifiuto"
+  ],
+  "test_units.UnitTests.test_no_implicit_conversion": [
+    "Calcoli",
+    "Unità temporali",
+    "Ore + giorni",
+    "Rifiuto"
+  ],
+  "test_units.UnitTests.test_literal_is_scalar": [
+    "Calcoli",
+    "Costante senza unità",
+    "EUR + 1",
+    "Rifiuto"
+  ],
+  "test_units.UnitTests.test_unknown_unit": [
+    "Calcoli",
+    "Unità ignota",
+    "Simbolo con unità sconosciuta",
+    "Rifiuto"
+  ],
+  "test_units.UnitTests.test_function_units": [
+    "Calcoli",
+    "Unità delle funzioni",
+    "Riproporzionamento e arrotondamento; scale o durate incompatibili",
+    "EUR oppure rifiuto"
+  ],
+  "test_units.UnitTests.test_progressive_units": [
+    "Calcoli",
+    "Unità degli scaglioni",
+    "Base e soglia EUR, rapporti senza unità",
+    "EUR"
+  ],
+  "test_units.UnitTests.test_accounting_functions": [
+    "Calcoli",
+    "Funzioni contabili sintetiche",
+    "120 × 3/8; base 150 e 100, soglia 100, coefficienti 0,1 e 0,2",
+    "45; 20; 10"
+  ],
+  "test_units.UnitTests.test_invalid_accounting_arguments": [
+    "Calcoli",
+    "Argomenti invalidi",
+    "Divisore zero e base negativa",
+    "Rifiuto"
+  ],
+  "test_units.UnitTests.test_version_isolation": [
+    "Calcoli",
+    "Compatibilità DSL",
+    "prorata in v2",
+    "Rifiuto"
+  ],
+  "test_units.CheckedRuleTests.test_checked_execution": [
+    "Calcoli",
+    "Calcolo dimensionale",
+    "12,5 EUR/ora × 8 ore",
+    "100 EUR, unità in traccia"
+  ],
+  "test_units.CheckedRuleTests.test_output_mismatch": [
+    "Calcoli",
+    "Risultato incompatibile",
+    "Ore dichiarate come EUR",
+    "Rifiuto"
+  ],
+  "test_units.CheckedRuleTests.test_graph_checked_dependency": [
+    "Calcoli",
+    "Grafo con unità",
+    "Due regole v3; poi produttore v2",
+    "100,00 EUR; rifiuto produttore non controllato"
   ]
 }

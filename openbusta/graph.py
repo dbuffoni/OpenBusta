@@ -2,6 +2,7 @@
 from .engine import evaluate, active, instant
 from .expressions import compile_expression
 from .validation import validate_rule
+from .units import validate_dimensions
 
 def plan(rules, facts, valid_at, known_at, symbols):
     selected = {}
@@ -22,8 +23,8 @@ def plan(rules, facts, valid_at, known_at, symbols):
         definition = symbols.resolve(output)
         if definition.category != "derived" or definition.source != output:
             raise ValueError("Invalid output symbol")
-        if rule["body"].get("dsl_version") != "2":
-            raise ValueError("Orchestrator requires DSL v2")
+        if rule["body"].get("dsl_version") not in ("2", "3"):
+            raise ValueError("Orchestrator requires DSL v2 or v3")
         selected[key] = rule
         producers[output] = key
     if not selected:
@@ -31,7 +32,9 @@ def plan(rules, facts, valid_at, known_at, symbols):
     dependencies = {}
     for key, rule in selected.items():
         body = rule["body"]
-        _, refs = compile_expression(body["expression"], "2")
+        _, refs = compile_expression(body["expression"], body["dsl_version"])
+        if body["dsl_version"] == "3":
+            validate_dimensions(rule, symbols)
         if refs != set(body["symbols"]):
             raise ValueError("Symbol declarations must match references")
         dependencies[key] = set()
@@ -43,6 +46,11 @@ def plan(rules, facts, valid_at, known_at, symbols):
                 if ref not in producers:
                     raise ValueError("Missing producer: " + ref)
                 dependencies[key].add(producers[ref])
+    # A v3 consumer cannot rely on an unchecked v2 producer.
+    for key, deps in dependencies.items():
+        if selected[key]["body"]["dsl_version"] == "3" and any(
+                selected[dep]["body"]["dsl_version"] != "3" for dep in deps):
+            raise ValueError("Checked rule depends on unchecked producer")
     order = []
     remaining = set(selected)
     while remaining:

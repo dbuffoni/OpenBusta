@@ -47,3 +47,19 @@ automatic normative precedence, no partial-result success. Catalog
 persistence, snapshot hashes, richer types, unit algebra, complete
 function coverage and parser benchmarking remain open.
 PR #11 is integrated in main; this replacement for closed PR #12 targets main directly.
+
+## DSL v3: checked dimensions and synthetic accounting functions
+
+V1/v2 semantics are unchanged. V3 requires a declared derived output and a
+symbol catalog. Static checks use EUR, hour, day, EUR/hour, EUR/day and
+dimensionless 1. Hours and days are distinct; no implicit conversions.
+Literals are dimensionless (including zero); monetary constants must be
+declared as symbols. Addition, comparisons, branch results and compatible
+function arguments require identical dimensions. Multiplication and division
+combine dimensions; the output must match its declared unit. Both branches
+are checked even though evaluation is lazy. A v3 graph consumer may not depend
+on a v2 producer. Prorata(amount, part, whole) and progressive_two(base,
+threshold, low_rate, high_rate) use explicit decimal inputs and no statutory
+defaults. Rounding is explicit, half-even. No full unit conversion,
+currency conversion, legal rounding policy or parameter-source unit metadata
+is implied. See docs/daily-roadmap.md for daily acceptance criteria.
