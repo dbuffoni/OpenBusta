@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "kind": "non_executable_research_proposals",
+  "baseline": "f4d9cd76ee4c2fd4086d4ddd327410cbea0b5bac",
+  "created": "2026-12-28",
+  "author": "ChatGPT assisted research; no autonomous agent or independent review run",
+  "items": [
+    {
+      "id": "TAX-001",
+      "revision": 1,
+      "agent_id": "tax",
+      "source_id": "normattiva-tuir-51",
+      "anchor": "art. 51 c. 2 lett. a",
+      "status": "draft",
+      "interpretation": "Esclusione dei contributi previdenziali e assistenziali obbligatori dal reddito di lavoro dipendente",
+      "expression_candidate": "base_lorda - contributi_obbligatori",
+      "reference_date": "2026-01-01",
+      "valid_time": null,
+      "dependencies": [],
+      "uncertainties": [
+        "Distinguere contributi a carico dipendente e datore; evitare doppia sottrazione",
+        "Verificare tutte le altre esclusioni e condizioni"
+      ],
+      "illustrative_tests": [
+        "base 2000, contributi 180: 1820 come solo componente della base fiscale"
+      ],
+      "technical_validation": "not_run",
+      "review": "pending",
+      "activation": null
+    },
+    {
+      "id": "TAX-002",
+      "revision": 1,
+      "agent_id": "tax",
+      "source_id": "normattiva-tuir-51",
+      "anchor": "art. 51 c. 2 lett. a",
+      "status": "draft",
+      "interpretation": "Limite per contributi di assistenza sanitaria qualificati",
+      "expression_candidate": "min(contributi_sanitari_qualificati, limite_annuo_residuo)",
+      "reference_date": "2026-01-01",
+      "valid_time": null,
+      "dependencies": [],
+      "uncertainties": [
+        "Cumulato annuo e requisiti ente/contratto da verificare",
+        "Parametro annuale candidato 3615.20 EUR, non attivo"
+      ],
+      "illustrative_tests": [
+        "100 di contributi e residuo 60: esclusione candidata 60"
+      ],
+      "technical_validation": "not_run",
+      "review": "pending",
+      "activation": null
+    },
+    {
+      "id": "SOC-001",
+      "revision": 1,
+      "agent_id": "social",
+      "source_id": "inps-minimum-2026",
+      "anchor": "Sintesi circolare 6 del 30 gennaio 2026",
+      "status": "draft",
+      "interpretation": "Minimale giornaliero generale 2026: parametro candidato 58,13 EUR/giorno",
+      "expression_candidate": "max(retribuzione_giornaliera, minimale_giornaliero)",
+      "reference_date": "2026-01-01",
+      "valid_time": null,
+      "dependencies": [],
+      "uncertainties": [
+        "Consultare circolare integrale e deroghe, part-time e categorie particolari",
+        "Decorrenza annuale e conoscenza distinte"
+      ],
+      "illustrative_tests": [
+        "50 e 58.13: 58.13; 70 e 58.13: 70"
+      ],
+      "technical_validation": "not_run",
+      "review": "pending",
+      "activation": null
+    },
+    {
+      "id": "SOC-002",
+      "revision": 1,
+      "agent_id": "social",
+      "source_id": "inps-minimum-general",
+      "anchor": "Scheda minimali, base contributiva",
+      "status": "draft",
+      "interpretation": "Pavimento retributivo da leggi e contratti applicabili; considerare individuale superiore",
+      "expression_candidate": "max(base_effettiva, pavimento_retributivo_applicabile)",
+      "reference_date": null,
+      "valid_time": null,
+      "dependencies": [],
+      "uncertainties": [
+        "Selezione CCNL e rappresentatività non risolte",
+        "Verificare relazione con minimale legale giornaliero"
+      ],
+      "illustrative_tests": [
+        "100 e 120: 120; 130 e 120: 130"
+      ],
+      "technical_validation": "not_run",
+      "review": "pending",
+      "activation": null
+    },
+    {
+      "id": "LAW-001",
+      "revision": 1,
+      "agent_id": "law",
+      "source_id": "normattiva-tfr",
+      "anchor": "Legge 297/1982 art. 1, testo storico art. 2120 c.c.",
+      "status": "draft",
+      "interpretation": "Rivalutazione fondo TFR pregresso mediante componente fissa e indice FOI",
+      "expression_candidate": "fondo_pregresso * (tasso_fisso + coefficiente_foi * variazione_foi)",
+      "reference_date": null,
+      "valid_time": null,
+      "dependencies": [],
+      "uncertainties": [
+        "Fonte storica: verificare vigenza e frazioni di anno",
+        "Candidati 0.015 e 0.75; non attivi; verificare trattamento indice negativo e fiscalità"
+      ],
+      "illustrative_tests": [
+        "Fondo 10000, variazione 0.02: rivalutazione teorica 300"
+      ],
+      "technical_validation": "not_run",
+      "review": "pending",
+      "activation": null
+    },
+    {
+      "id": "LAW-002",
+      "revision": 1,
+      "agent_id": "law",
+      "source_id": "gu-ferie-2004",
+      "anchor": "Modifica art. 10 c. 1 D.lgs. 66/2003",
+      "status": "draft",
+      "interpretation": "Minimo annuale ferie retribuite: quattro settimane nella disciplina citata",
+      "expression_candidate": null,
+      "reference_date": null,
+      "valid_time": null,
+      "dependencies": [],
+      "uncertainties": [
+        "Verificare testo consolidato, categorie escluse, CCNL e conversioni",
+        "Nessuna conversione automatica settimane/giorni"
+      ],
+      "illustrative_tests": [
+        "Scenario ordinario annuo: confrontare 3 e 4 settimane"
+      ],
+      "technical_validation": "not_run",
+      "review": "pending",
+      "activation": null
+    },
+    {
+      "id": "SOC-003",
+      "revision": 1,
+      "agent_id": "social",
+      "source_id": "inail-25-2026",
+      "anchor": "Scheda circolare 25 del 28 maggio 2026",
+      "status": "draft",
+      "interpretation": "Censire minimali imponibili per premi assicurativi 2026",
+      "expression_candidate": null,
+      "reference_date": "2026-01-01",
+      "valid_time": null,
+      "dependencies": [],
+      "uncertainties": [
+        "Testo integrale e aggiornamenti successivi non acquisiti",
+        "Non riusare automaticamente i valori INPS"
+      ],
+      "illustrative_tests": [],
+      "technical_validation": "not_run",
+      "review": "pending",
+      "activation": null
+    },
+    {
+      "id": "TAX-003",
+      "revision": 1,
+      "agent_id": "tax",
+      "source_id": "ade-dipendenti",
+      "anchor": "Scheda lavoro dipendente, locazione neoassunti",
+      "status": "draft",
+      "interpretation": "Esenzione transitoria per determinate spese abitative di neoassunti 2025, limite annuo candidato 5000 EUR",
+      "expression_candidate": null,
+      "reference_date": null,
+      "valid_time": null,
+      "dependencies": [],
+      "uncertainties": [
+        "Fonte informativa dichiarativa: acquisire legge e prassi primaria",
+        "Verificare reddito precedente, distanza, documentazione, durata e cumuli"
+      ],
+      "illustrative_tests": [],
+      "technical_validation": "not_run",
+      "review": "pending",
+      "activation": null
+    }
+  ]
+}
