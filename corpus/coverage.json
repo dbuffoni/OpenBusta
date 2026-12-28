@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "scope": "Bootstrap italiano; nessun perimetro completo censito",
+  "denominator": null,
+  "approved_rules": 0,
+  "topics": [
+    {
+      "domain": "tax",
+      "topic": "Imponibile fiscale e ritenute",
+      "status": "uncovered",
+      "normative": null,
+      "functional": null,
+      "contractual": null,
+      "temporal": null,
+      "documentary": null,
+      "tests": null,
+      "approvals": null
+    },
+    {
+      "domain": "social",
+      "topic": "Imponibile contributivo e contribuzione",
+      "status": "uncovered",
+      "normative": null,
+      "functional": null,
+      "contractual": null,
+      "temporal": null,
+      "documentary": null,
+      "tests": null,
+      "approvals": null
+    },
+    {
+      "domain": "law",
+      "topic": "TFR, orario, ferie, assenze",
+      "status": "uncovered",
+      "normative": null,
+      "functional": null,
+      "contractual": null,
+      "temporal": null,
+      "documentary": null,
+      "tests": null,
+      "approvals": null
+    },
+    {
+      "domain": "ccnl",
+      "topic": "Minimi, livelli e mensilità",
+      "status": "uncovered",
+      "normative": null,
+      "functional": null,
+      "contractual": null,
+      "temporal": null,
+      "documentary": null,
+      "tests": null,
+      "approvals": null
+    },
+    {
+      "domain": "integrative",
+      "topic": "Contrattazione aziendale e territoriale",
+      "status": "uncovered",
+      "normative": null,
+      "functional": null,
+      "contractual": null,
+      "temporal": null,
+      "documentary": null,
+      "tests": null,
+      "approvals": null
+    }
+  ]
+}
