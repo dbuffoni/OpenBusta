@@ -15,7 +15,12 @@
         "normattiva-tuir-51",
         "normattiva-tuir-11",
         "normattiva-tfr",
-        "cnel-private"
+        "cnel-private",
+        "inps-minimum-2026",
+        "inps-minimum-general",
+        "inail-25-2026",
+        "gu-ferie-2004",
+        "ade-dipendenti"
       ],
       "model": null,
       "fallback": null,
@@ -31,7 +36,8 @@
         "normattiva-tuir-51",
         "normattiva-tuir-11",
         "ade",
-        "gu"
+        "gu",
+        "ade-dipendenti"
       ],
       "model": null,
       "fallback": null,
@@ -47,7 +53,10 @@
         "inps",
         "inail",
         "gu",
-        "normattiva-tuir-51"
+        "normattiva-tuir-51",
+        "inps-minimum-2026",
+        "inps-minimum-general",
+        "inail-25-2026"
       ],
       "model": null,
       "fallback": null,
@@ -62,7 +71,8 @@
       "source_ids": [
         "normattiva",
         "normattiva-tfr",
-        "gu"
+        "gu",
+        "gu-ferie-2004"
       ],
       "model": null,
       "fallback": null,
@@ -112,7 +122,12 @@
         "normattiva-tuir-51",
         "normattiva-tuir-11",
         "normattiva-tfr",
-        "cnel-private"
+        "cnel-private",
+        "inps-minimum-2026",
+        "inps-minimum-general",
+        "inail-25-2026",
+        "gu-ferie-2004",
+        "ade-dipendenti"
       ],
       "model": null,
       "fallback": null,
