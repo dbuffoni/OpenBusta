@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "agents": [
+    {
+      "id": "coordinator",
+      "mission": "Coordinamento, assegnazioni, conflitti, lacune",
+      "prompt_version": 1,
+      "source_ids": [],
+      "model": null,
+      "fallback": null,
+      "tools": [],
+      "max_output_tokens": 2000,
+      "enabled": false
+    },
+    {
+      "id": "tax",
+      "mission": "Fisco e ritenute",
+      "prompt_version": 1,
+      "source_ids": [],
+      "model": null,
+      "fallback": null,
+      "tools": [],
+      "max_output_tokens": 2000,
+      "enabled": false
+    },
+    {
+      "id": "social",
+      "mission": "Previdenza e contributi",
+      "prompt_version": 1,
+      "source_ids": [],
+      "model": null,
+      "fallback": null,
+      "tools": [],
+      "max_output_tokens": 2000,
+      "enabled": false
+    },
+    {
+      "id": "law",
+      "mission": "Legislazione del lavoro, assenze e TFR",
+      "prompt_version": 1,
+      "source_ids": [],
+      "model": null,
+      "fallback": null,
+      "tools": [],
+      "max_output_tokens": 2000,
+      "enabled": false
+    },
+    {
+      "id": "ccnl",
+      "mission": "Contratti collettivi nazionali",
+      "prompt_version": 1,
+      "source_ids": [],
+      "model": null,
+      "fallback": null,
+      "tools": [],
+      "max_output_tokens": 2000,
+      "enabled": false
+    },
+    {
+      "id": "integrative",
+      "mission": "Contratti integrativi",
+      "prompt_version": 1,
+      "source_ids": [],
+      "model": null,
+      "fallback": null,
+      "tools": [],
+      "max_output_tokens": 2000,
+      "enabled": false
+    },
+    {
+      "id": "review",
+      "mission": "Revisione indipendente e analisi di impatto",
+      "prompt_version": 1,
+      "source_ids": [],
+      "model": null,
+      "fallback": null,
+      "tools": [],
+      "max_output_tokens": 2000,
+      "enabled": false
+    }
+  ]
+}
