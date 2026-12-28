@@ -89,6 +89,51 @@
       "authorization": "approved",
       "kind": "document",
       "basis": "within owner-authorized institutional source; no rule approval"
+    },
+    {
+      "id": "inps-minimum-2026",
+      "domain": "social",
+      "uri": "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.lavoratori-dipendenti-limite-minimo-di-retribuzione-giornaliera-2026.html",
+      "anchor": "Sintesi INPS circolare 6/2026",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
+    },
+    {
+      "id": "inps-minimum-general",
+      "domain": "social",
+      "uri": "https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.minimali-giornalieri-di-retribuzione.html",
+      "anchor": "Scheda minimali giornalieri",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
+    },
+    {
+      "id": "inail-25-2026",
+      "domain": "social",
+      "uri": "https://www.inail.it/portale/it/atti-e-documenti/note-provvedimenti-e-istruzioni-operative/normativa-circolari-inail/dettaglio.2026.05.circolare-inail-25-del-28-maggio-2026.html",
+      "anchor": "Scheda circolare 25/2026",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
+    },
+    {
+      "id": "gu-ferie-2004",
+      "domain": "law",
+      "uri": "https://www.gazzettaufficiale.it/atto/vediMenuHTML?atto.codiceRedazionale=004G0249&atto.dataPubblicazioneGazzetta=2004-08-17&tipoSerie=serie_generale&tipoVigenza=originario",
+      "anchor": "D.lgs. 213/2004 modifica art. 10 D.lgs. 66/2003",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
+    },
+    {
+      "id": "ade-dipendenti",
+      "domain": "tax",
+      "uri": "https://infoprecompilata.agenziaentrate.gov.it/portale/it/semplificata-mod-lavoro-dipendente-e-pensioni",
+      "anchor": "Scheda lavoro dipendente, locazione neoassunti",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
     }
   ]
 }
