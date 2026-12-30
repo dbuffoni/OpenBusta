@@ -1,0 +1,139 @@
+{
+  "version": 2,
+  "agents": [
+    {
+      "id": "coordinator",
+      "mission": "Coordinamento, assegnazioni, conflitti, lacune",
+      "prompt_version": 1,
+      "source_ids": [
+        "normattiva",
+        "inps",
+        "cnel",
+        "ade",
+        "inail",
+        "gu",
+        "normattiva-tuir-51",
+        "normattiva-tuir-11",
+        "normattiva-tfr",
+        "cnel-private",
+        "inps-minimum-2026",
+        "inps-minimum-general",
+        "inail-25-2026",
+        "gu-ferie-2004",
+        "ade-dipendenti"
+      ],
+      "model": null,
+      "fallback": null,
+      "tools": [],
+      "max_output_tokens": 2000,
+      "enabled": true
+    },
+    {
+      "id": "tax",
+      "mission": "Fisco e ritenute",
+      "prompt_version": 1,
+      "source_ids": [
+        "normattiva-tuir-51",
+        "normattiva-tuir-11",
+        "ade",
+        "gu",
+        "ade-dipendenti"
+      ],
+      "model": null,
+      "fallback": null,
+      "tools": [],
+      "max_output_tokens": 2000,
+      "enabled": true
+    },
+    {
+      "id": "social",
+      "mission": "Previdenza e contributi",
+      "prompt_version": 1,
+      "source_ids": [
+        "inps",
+        "inail",
+        "gu",
+        "normattiva-tuir-51",
+        "inps-minimum-2026",
+        "inps-minimum-general",
+        "inail-25-2026"
+      ],
+      "model": null,
+      "fallback": null,
+      "tools": [],
+      "max_output_tokens": 2000,
+      "enabled": true
+    },
+    {
+      "id": "law",
+      "mission": "Legislazione del lavoro, assenze e TFR",
+      "prompt_version": 1,
+      "source_ids": [
+        "normattiva",
+        "normattiva-tfr",
+        "gu",
+        "gu-ferie-2004"
+      ],
+      "model": null,
+      "fallback": null,
+      "tools": [],
+      "max_output_tokens": 2000,
+      "enabled": true
+    },
+    {
+      "id": "ccnl",
+      "mission": "Contratti collettivi nazionali",
+      "prompt_version": 1,
+      "source_ids": [
+        "cnel",
+        "cnel-private"
+      ],
+      "model": null,
+      "fallback": null,
+      "tools": [],
+      "max_output_tokens": 2000,
+      "enabled": true
+    },
+    {
+      "id": "integrative",
+      "mission": "Contratti integrativi",
+      "prompt_version": 1,
+      "source_ids": [
+        "cnel",
+        "cnel-private"
+      ],
+      "model": null,
+      "fallback": null,
+      "tools": [],
+      "max_output_tokens": 2000,
+      "enabled": true
+    },
+    {
+      "id": "review",
+      "mission": "Revisione indipendente e analisi di impatto",
+      "prompt_version": 1,
+      "source_ids": [
+        "normattiva",
+        "inps",
+        "cnel",
+        "ade",
+        "inail",
+        "gu",
+        "normattiva-tuir-51",
+        "normattiva-tuir-11",
+        "normattiva-tfr",
+        "cnel-private",
+        "inps-minimum-2026",
+        "inps-minimum-general",
+        "inail-25-2026",
+        "gu-ferie-2004",
+        "ade-dipendenti"
+      ],
+      "model": null,
+      "fallback": null,
+      "tools": [],
+      "max_output_tokens": 2000,
+      "enabled": true
+    }
+  ]
+}

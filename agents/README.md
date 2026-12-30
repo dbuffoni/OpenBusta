@@ -1,0 +1,3 @@
+# AP-004 portable agents
+
+Registry identities are persistent and versioned; profiles are enabled for authorized evidence preparation in ChatGPT. API execution still requires an externally configured model and client. The same task envelope feeds ChatGPT via chatgpt_packet (manual import of returned JSON through validate_result) and the OpenAI Responses API via OpenAIResponses. No external tools are enabled. Output is draft research, not executable rules. API integration is not live-tested. D01–D13 remain the governing architecture; persistent queue, memory, bus, independent validation, approval, release, resource accounting and corpus compilation remain to implement. Source authorization is a human decision, not inferred from a URL.

@@ -94,6 +94,16 @@
       "date": "2026-12-26",
       "text": "Integrate PR #11 e #13 con CI verde; proposta DSL v3 con controllo statico delle unità, riproporzionamento e due scaglioni sintetici, controllo delle dipendenze e 15 nuovi test. Definiti obiettivi quotidiani funzionali significativi. CI nuova richiesta; nessuna copertura normativa reale.",
       "evidence": "openbusta/units.py"
+    },
+    {
+      "date": "2026-12-28",
+      "text": "Avviato AP-004 in parallelo al motore: sette identità agentiche configurabili, contratto comune ChatGPT/API OpenAI, controllo fonti assegnate, risultati in bozza, registro fonti candidate, backlog corpus e mappa lacune. Nessuna fonte autorizzata o regola normativa approvata; sei test sintetici aggiunti, CI da verificare. Coda, memoria, workflow e release restano da realizzare.",
+      "evidence": "openbusta/agent_tasks.py"
+    },
+    {
+      "date": "2026-12-28",
+      "text": "Autorizzate sei fonti istituzionali dal titolare; censiti nove documenti/pagine puntuali, assegnati agli agenti e registrate otto proposte di ricerca non eseguibili in staging. Nessuna approvazione normativa, validazione tecnica o esecuzione autonoma; corpus attivo invariato. CI da verificare.",
+      "evidence": "corpus/staging/proposals-2026-12-28.json"
     }
   ],
   "roadmap": [
@@ -104,22 +114,22 @@
     ],
     [
       "2 · Linguaggio delle regole ed espressioni (AP-001)",
-      "DSL v2 integrato; v3 proposto",
+      "DSL v3 integrato",
       "Definire espressioni simboliche leggibili nei JSON, parser e validazione; confrontare librerie esistenti. Introdurre un catalogo di funzioni matematiche e di calcolo riutilizzabili, versionate e testabili singolarmente. Verificare precisione, condizioni, scaglioni, arrotondamenti e riferimenti. Definire anche il catalogo dei simboli: significato, tipo, unità e origine di ogni dato, parametro o risultato richiamabile nelle formule; verificare i riferimenti senza duplicare i valori normativi."
     ],
     [
       "3 · Raccolta e governo delle fonti",
-      "Direzione AP-004 concordata; da implementare",
+      "Fonti autorizzate e bootstrap in PR",
       "Identificare fonti, responsabilità di revisione, versioni, decorrenze e condizioni di applicabilità; concordare il trattamento di conflitti e deroghe. Può progredire in parallelo con il linguaggio. Deliverable esplicito AP-004: aggiornamento agentico per domini, staging, workflow di revisione umana singola o per pacchetti e pubblicazione/attivazione versionata separata dal motore. Prototipo backend prima del portale. I nuovi simboli e le loro modifiche passano dalla stessa revisione; nuove funzioni eseguibili richiedono anche revisione software e test. Decisioni D01–D13 concordate: catalogo chiuso delle fonti, agenti coordinati con memoria e coda, proposte e verifiche indipendenti, approvazioni configurabili, release e rollback, limiti di costo e mappa multidimensionale delle lacune. Fonti concrete e contratti tecnici da definire."
     ],
     [
       "4 · Modellazione delle regole retributive",
-      "Proposta, da pianificare",
+      "Prime proposte di ricerca in staging",
       "Tradurre in regole elementi fissi e variabili, imponibili, contributi, trattenute e conguagli in un perimetro ristretto e documentato. Dipende da fonti e modello delle regole. Dichiarare le voci prodotte da ciascuna regola usando simboli condivisi."
     ],
     [
       "5 · Orchestrazione e composizione del cedolino (AP-002)",
-      "Prototipo multiregola integrato; controlli v3 proposti",
+      "Prototipo multiregola e controlli v3 integrati",
       "Combinare regole con dipendenze esplicite, selezionare quelle applicabili, motivare i risultati, gestire conflitti esplicitamente e produrre un prospetto di calcolo riproducibile. Ricavare i collegamenti dalle formule e dalle condizioni, controllare che ogni voce provenga da una sorgente univoca e individuare le voci influenzate dalle modifiche."
     ],
     [
@@ -183,9 +193,21 @@
     ],
     [
       "Unità e funzioni contabili",
-      "Proposto in PR",
+      "Prototipo integrato",
       "Controlli dimensionali v3, riproporzionamento e due scaglioni fittizi; nessuna normativa reale.",
       "Calcoli"
+    ],
+    [
+      "Acquisizione agentica delle evidenze",
+      "Bootstrap proposto",
+      "Controlli fonti e risultati in bozza; nessuna norma approvata.",
+      ""
+    ],
+    [
+      "Corpus normativo",
+      "Bozze non eseguibili",
+      "Otto proposte con riferimenti puntuali e lacune; zero regole approvate.",
+      ""
     ]
   ],
   "issues": [
@@ -268,6 +290,11 @@
       "Decisione",
       "Incrementi quotidiani significativi",
       "Consegna di capacità funzionale coerente con criteri di accettazione, integrazione, regressioni e portale; nessuna sessione di sola analisi conteggiata come sviluppo."
+    ],
+    [
+      "Decisione",
+      "Portabilità agenti",
+      "Contratto e configurazione nel repository; ChatGPT e API usano gli stessi dati. Fonti e modelli da autorizzare."
     ]
   ]
 }

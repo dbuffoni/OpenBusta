@@ -1,0 +1,139 @@
+{
+  "version": 2,
+  "authorization_record": {
+    "date": "2026-12-28",
+    "actor": "project owner",
+    "scope": "Censimento delle sei fonti istituzionali e costruzione in staging; nessuna approvazione di regole"
+  },
+  "sources": [
+    {
+      "id": "normattiva",
+      "domain": "law",
+      "uri": "https://www.normattiva.it/",
+      "anchor": "Portale istituzionale",
+      "authorization": "approved",
+      "kind": "discovery"
+    },
+    {
+      "id": "inps",
+      "domain": "social",
+      "uri": "https://www.inps.it/",
+      "anchor": "Portale istituzionale",
+      "authorization": "approved",
+      "kind": "discovery"
+    },
+    {
+      "id": "cnel",
+      "domain": "ccnl",
+      "uri": "https://www.cnel.it/archivio-contratti/entra-nell-archivio",
+      "anchor": "Portale istituzionale",
+      "authorization": "approved",
+      "kind": "discovery"
+    },
+    {
+      "id": "ade",
+      "domain": "tax",
+      "uri": "https://www.agenziaentrate.gov.it/",
+      "anchor": "Portale istituzionale",
+      "authorization": "approved",
+      "kind": "discovery"
+    },
+    {
+      "id": "inail",
+      "domain": "social",
+      "uri": "https://www.inail.it/",
+      "anchor": "Portale istituzionale",
+      "authorization": "approved",
+      "kind": "discovery"
+    },
+    {
+      "id": "gu",
+      "domain": "law",
+      "uri": "https://www.gazzettaufficiale.it/",
+      "anchor": "Portale istituzionale",
+      "authorization": "approved",
+      "kind": "discovery"
+    },
+    {
+      "id": "normattiva-tuir-51",
+      "domain": "tax",
+      "uri": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=51&atto.codiceRedazionale=086U0917&atto.dataPubblicazioneGazzetta=1986-12-31&vigenza=2026-01-01",
+      "anchor": "DPR 917/1986 art. 51, versione 1 gennaio 2026",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
+    },
+    {
+      "id": "normattiva-tuir-11",
+      "domain": "tax",
+      "uri": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=11&atto.codiceRedazionale=086U0917&atto.dataPubblicazioneGazzetta=1986-12-31",
+      "anchor": "DPR 917/1986 art. 11",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
+    },
+    {
+      "id": "normattiva-tfr",
+      "domain": "law",
+      "uri": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.codiceRedazionale=082U0297&atto.dataPubblicazioneGazzetta=1982-05-31&dataVigenza=07%2F11%2F2022&tipoDettaglio=singolavigenza",
+      "anchor": "Legge 297/1982 art. 1, modifica art. 2120 c.c.; versione storica",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
+    },
+    {
+      "id": "cnel-private",
+      "domain": "ccnl",
+      "uri": "https://www.cnel.it/archivio-contratti/entra-nell-archivio/contratti-collettivi-del-settore-privato",
+      "anchor": "Indice contratti privati, non singolo CCNL",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
+    },
+    {
+      "id": "inps-minimum-2026",
+      "domain": "social",
+      "uri": "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.lavoratori-dipendenti-limite-minimo-di-retribuzione-giornaliera-2026.html",
+      "anchor": "Sintesi INPS circolare 6/2026",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
+    },
+    {
+      "id": "inps-minimum-general",
+      "domain": "social",
+      "uri": "https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.minimali-giornalieri-di-retribuzione.html",
+      "anchor": "Scheda minimali giornalieri",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
+    },
+    {
+      "id": "inail-25-2026",
+      "domain": "social",
+      "uri": "https://www.inail.it/portale/it/atti-e-documenti/note-provvedimenti-e-istruzioni-operative/normativa-circolari-inail/dettaglio.2026.05.circolare-inail-25-del-28-maggio-2026.html",
+      "anchor": "Scheda circolare 25/2026",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
+    },
+    {
+      "id": "gu-ferie-2004",
+      "domain": "law",
+      "uri": "https://www.gazzettaufficiale.it/atto/vediMenuHTML?atto.codiceRedazionale=004G0249&atto.dataPubblicazioneGazzetta=2004-08-17&tipoSerie=serie_generale&tipoVigenza=originario",
+      "anchor": "D.lgs. 213/2004 modifica art. 10 D.lgs. 66/2003",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
+    },
+    {
+      "id": "ade-dipendenti",
+      "domain": "tax",
+      "uri": "https://infoprecompilata.agenziaentrate.gov.it/portale/it/semplificata-mod-lavoro-dipendente-e-pensioni",
+      "anchor": "Scheda lavoro dipendente, locazione neoassunti",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
+    }
+  ]
+}

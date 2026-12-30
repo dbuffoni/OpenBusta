@@ -406,5 +406,41 @@
     "Grafo con unità",
     "Due regole v3; poi produttore v2",
     "100,00 EUR; rifiuto produttore non controllato"
+  ],
+  "test_agent_tasks.AgentTaskTests.test_denied_source": [
+    "Agenti",
+    "Fonte non autorizzata",
+    "Fonte pendente",
+    "Rifiuto"
+  ],
+  "test_agent_tasks.AgentTaskTests.test_disabled_agent": [
+    "Agenti",
+    "Agente disabilitato",
+    "Identità non attiva",
+    "Rifiuto"
+  ],
+  "test_agent_tasks.AgentTaskTests.test_unknown_evidence": [
+    "Agenti",
+    "Evidenza sconosciuta",
+    "ID non nel pacchetto",
+    "Rifiuto"
+  ],
+  "test_agent_tasks.AgentTaskTests.test_no_approval": [
+    "Agenti",
+    "Approvazione agentica",
+    "Campo status approved",
+    "Rifiuto"
+  ],
+  "test_agent_tasks.AgentTaskTests.test_portable": [
+    "Agenti",
+    "Contratto portabile",
+    "Adattatore simulato",
+    "Risultato in bozza"
+  ],
+  "test_agent_tasks.AgentTaskTests.test_openai_adapter": [
+    "Agenti",
+    "Adattatore OpenAI",
+    "Client simulato",
+    "JSON strutturato, bozza"
   ]
 }

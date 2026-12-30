@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "kind": "research_backlog",
+  "items": [
+    {
+      "id": "BOOT-TAX-001",
+      "source_id": "normattiva-tuir-51",
+      "anchor": "art. 51",
+      "question": "Scomporre la determinazione del reddito di lavoro dipendente in regole atomiche, eccezioni e parametri versionati.",
+      "status": "initial_candidates_recorded",
+      "rule": null
+    },
+    {
+      "id": "BOOT-2",
+      "domain": "social",
+      "question": "Imponibile contributivo e contribuzione",
+      "status": "initial_candidates_recorded",
+      "rule": null
+    },
+    {
+      "id": "BOOT-3",
+      "domain": "law",
+      "question": "TFR, orario, ferie, assenze",
+      "status": "initial_candidates_recorded",
+      "rule": null
+    },
+    {
+      "id": "BOOT-4",
+      "domain": "ccnl",
+      "question": "Minimi, livelli e mensilità",
+      "status": "ready_for_research",
+      "rule": null,
+      "source_id": "cnel-private"
+    },
+    {
+      "id": "BOOT-5",
+      "domain": "integrative",
+      "question": "Contrattazione aziendale e territoriale",
+      "status": "ready_for_research",
+      "rule": null,
+      "source_id": "cnel-private"
+    }
+  ]
+}
