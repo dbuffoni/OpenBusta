@@ -42,7 +42,20 @@
         }
       },
       "defeated_by": [],
-      "golden_tests": [],
+      "golden_tests": [
+        {
+          "input": "standard",
+          "expected": "200.00"
+        },
+        {
+          "input": "revision",
+          "expected": "240.00"
+        },
+        {
+          "input": "low_income",
+          "expected": "10.00"
+        }
+      ],
       "status": "synthetic",
       "output": "contributions"
     },
@@ -86,7 +99,20 @@
         }
       },
       "defeated_by": [],
-      "golden_tests": [],
+      "golden_tests": [
+        {
+          "input": "standard",
+          "expected": "1800.00"
+        },
+        {
+          "input": "revision",
+          "expected": "1760.00"
+        },
+        {
+          "input": "low_income",
+          "expected": "90.00"
+        }
+      ],
       "status": "synthetic",
       "output": "taxable"
     },
@@ -136,7 +162,20 @@
         }
       },
       "defeated_by": [],
-      "golden_tests": [],
+      "golden_tests": [
+        {
+          "input": "standard",
+          "expected": "260.00"
+        },
+        {
+          "input": "revision",
+          "expected": "252.00"
+        },
+        {
+          "input": "low_income",
+          "expected": "9.00"
+        }
+      ],
       "status": "synthetic",
       "output": "gross_tax"
     },
@@ -183,7 +222,20 @@
         }
       },
       "defeated_by": [],
-      "golden_tests": [],
+      "golden_tests": [
+        {
+          "input": "standard",
+          "expected": "210.00"
+        },
+        {
+          "input": "revision",
+          "expected": "202.00"
+        },
+        {
+          "input": "low_income",
+          "expected": "0"
+        }
+      ],
       "status": "synthetic",
       "output": "net_tax"
     },
@@ -230,7 +282,20 @@
         }
       },
       "defeated_by": [],
-      "golden_tests": [],
+      "golden_tests": [
+        {
+          "input": "standard",
+          "expected": "1590.00"
+        },
+        {
+          "input": "revision",
+          "expected": "1558.00"
+        },
+        {
+          "input": "low_income",
+          "expected": "90.00"
+        }
+      ],
       "status": "synthetic",
       "output": "net"
     }
