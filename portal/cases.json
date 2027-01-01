@@ -442,5 +442,47 @@
     "Adattatore OpenAI",
     "Client simulato",
     "JSON strutturato, bozza"
+  ],
+  "test_synthetic_payroll.SyntheticPayrollTests.test_scenarios": [
+    "Simulazione",
+    "Lordo-netto fittizio",
+    "Tre scenari: lordo 2000, revisione retroattiva, lordo 100",
+    "Netti 1590, 1558, 90; tutte le voci confrontate"
+  ],
+  "test_synthetic_payroll.SyntheticPayrollTests.test_trace": [
+    "Simulazione",
+    "Tracciabilità lordo-netto",
+    "Lordo 2000 con revisione di luglio",
+    "Versione 2, unità EUR, dipendenze esplicite"
+  ],
+  "test_synthetic_payroll.SyntheticPayrollTests.test_threshold": [
+    "Simulazione",
+    "Calcolo sotto soglia fittizia",
+    "Lordo 1000, imponibile 900",
+    "Netto 860"
+  ],
+  "test_synthetic_payroll.SyntheticPayrollTests.test_zero": [
+    "Simulazione",
+    "Lordo nullo",
+    "0 EUR",
+    "Tutte le voci a zero"
+  ],
+  "test_synthetic_payroll.SyntheticPayrollTests.test_invalid_gross": [
+    "Simulazione",
+    "Lordo non valido",
+    "Negativo, NaN, oltre limite, frazioni di centesimo, numero non stringa",
+    "Rifiuto"
+  ],
+  "test_synthetic_payroll.SyntheticPayrollTests.test_outside_period": [
+    "Simulazione",
+    "Periodo non coperto",
+    "Data 1/1/2027",
+    "Rifiuto"
+  ],
+  "test_synthetic_payroll.SyntheticPayrollTests.test_draft_isolation": [
+    "Simulazione",
+    "Isolamento bozze",
+    "Una regola in stato draft",
+    "Rifiuto"
   ]
 }
