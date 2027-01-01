@@ -114,6 +114,11 @@
       "date": "2027-01-01",
       "text": "Proposta prima simulazione lordo-netto fittizia: cinque regole concatenate, coefficienti versionati, tre scenari e sette test aggiunti. Portale con sezione Corpus e simulazioni, risultati effettivi e confronto attese, formule, parametri e bozze. Assegnate due nuove fonti agli agenti fiscali e di revisione. CI da verificare; nessuna validazione normativa o attivazione. Decisioni di sicurezza invariate.",
       "evidence": "corpus/synthetic/payroll-v1.json"
+    },
+    {
+      "date": "2027-01-01",
+      "text": "Proposte sei formalizzazioni di ricerca collegate a revisioni e fonti autorizzate: base fiscale, assistenza sanitaria, due minimali, TFR e imposta a tre scaglioni. Diciassette esempi numerici fittizi e nove test automatici; controlli su unità, fonti, assegnazioni, esiti e isolamento delle bozze. Nuova sezione del portale Formalizzazione. Nessun testo integrale o decorrenza validati, nessuna approvazione; CI da verificare. Roadmap di rilascio e decisioni di sicurezza invariate.",
+      "evidence": "corpus/staging/formalizations-v1.json"
     }
   ],
   "roadmap": [
@@ -134,7 +139,7 @@
     ],
     [
       "4 · Modellazione delle regole retributive",
-      "Simulazione sintetica in PR; bozze normative separate",
+      "Simulazione sintetica integrata; sei formalizzazioni in PR",
       "Tradurre in regole elementi fissi e variabili, imponibili, contributi, trattenute e conguagli in un perimetro ristretto e documentato. Dipende da fonti e modello delle regole. Dichiarare le voci prodotte da ciascuna regola usando simboli condivisi."
     ],
     [
@@ -224,6 +229,12 @@
       "Proposto in PR",
       "Cinque formule con valori fittizi; tre scenari, anche revisione storica; nessun cedolino reale.",
       "Simulazione"
+    ],
+    [
+      "Formalizzazione normativa",
+      "Proposta in PR",
+      "Sei ipotesi matematiche strutturate, diciassette casi fittizi; revisione legale bloccata.",
+      "Corpus staging"
     ]
   ],
   "issues": [
