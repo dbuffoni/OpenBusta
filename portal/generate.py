@@ -67,9 +67,11 @@ def main():
     corpus = load_corpus()
     proposals = [item for p in sorted((ROOT / "corpus/staging").glob("proposals-*.json")) for item in json.loads(p.read_text())["items"]]
     approved = json.loads((ROOT / "corpus/approved/manifest.json").read_text())
-    report = {"payroll":payroll,"corpus":{"version":corpus["version"],"rules":corpus["rules"],"parameters":corpus["parameters"],"research_links":corpus["research_links"],"proposals":proposals,"approved":approved},"generated":datetime.now(timezone.utc).isoformat(),"commit":git("rev-parse","HEAD"),"history":git("log","-30","--date=short","--pretty=format:%ad %h %s"),"status":status,"artifacts":artifacts,"demos":demos,"tests":{"status":"PASS" if run.returncode == 0 else "FAIL","output":run.stdout,"cases":cases,"catalog_ok":catalog_ok}}
+    from openbusta.staging import inventory
+    staging = inventory()
+    report = {"staging":staging,"payroll":payroll,"corpus":{"version":corpus["version"],"rules":corpus["rules"],"parameters":corpus["parameters"],"research_links":corpus["research_links"],"proposals":proposals,"approved":approved},"generated":datetime.now(timezone.utc).isoformat(),"commit":git("rev-parse","HEAD"),"history":git("log","-30","--date=short","--pretty=format:%ad %h %s"),"status":status,"artifacts":artifacts,"demos":demos,"tests":{"status":"PASS" if run.returncode == 0 else "FAIL","output":run.stdout,"cases":cases,"catalog_ok":catalog_ok}}
     (out / "report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
-    return int(run.returncode != 0 or not catalog_ok or not all(x["passed"] for x in demos + payroll))
+    return int(run.returncode != 0 or not catalog_ok or not all(x["passed"] for x in demos + payroll) or not staging["passed"])
 
 if __name__ == "__main__":
     raise SystemExit(main())
