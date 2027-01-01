@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "kind": "non_executable_research_proposals",
+  "created": "2026-12-31",
+  "author": "ChatGPT assisted research; official search excerpts only; no independent review",
+  "items": [
+    {
+      "id": "TAX-004",
+      "revision": 1,
+      "agent_id": "tax",
+      "source_id": "normattiva-tuir-11",
+      "anchor": "art. 11 c. 1",
+      "status": "draft",
+      "interpretation": "IRPEF lorda progressiva per scaglioni",
+      "expression_candidate": "somma delle quote imponibili per aliquota",
+      "reference_date": null,
+      "valid_time": null,
+      "dependencies": [],
+      "uncertainties": [
+        "Acquisire scaglioni e aliquote per anno; distinguere reddito complessivo e imponibile",
+        "DSL attuale a due scaglioni insufficiente"
+      ],
+      "illustrative_tests": [
+        "Scaglioni sintetici: 100 a 10% e 50 a 20% danno 20; non aliquote legali"
+      ],
+      "technical_validation": "not_run",
+      "review": "pending",
+      "activation": null
+    },
+    {
+      "id": "TAX-005",
+      "revision": 1,
+      "agent_id": "tax",
+      "source_id": "normattiva-tuir-13",
+      "anchor": "art. 13 c. 1",
+      "status": "draft",
+      "interpretation": "Detrazione per lavoro dipendente rapportata al periodo di lavoro",
+      "expression_candidate": null,
+      "reference_date": null,
+      "valid_time": null,
+      "dependencies": [],
+      "uncertainties": [
+        "Acquisire fasce, minimi, maggiorazioni e giorni per anno; verificare non cumulabilità"
+      ],
+      "illustrative_tests": [
+        "A parità di fascia confrontare periodo intero e parziale; minimi da verificare"
+      ],
+      "technical_validation": "not_run",
+      "review": "pending",
+      "activation": null
+    },
+    {
+      "id": "TAX-006",
+      "revision": 1,
+      "agent_id": "tax",
+      "source_id": "normattiva-l207-2024",
+      "anchor": "art. 1, misure sul cuneo fiscale",
+      "status": "draft",
+      "interpretation": "Somma non imponibile per lavoratori aventi i requisiti reddituali",
+      "expression_candidate": null,
+      "reference_date": null,
+      "valid_time": null,
+      "dependencies": [],
+      "uncertainties": [
+        "Verificare commi, soglie, percentuali e modifiche successive; distinguere reddito complessivo e lavoro dipendente"
+      ],
+      "illustrative_tests": [
+        "Verificare confini di fascia e conguaglio"
+      ],
+      "technical_validation": "not_run",
+      "review": "pending",
+      "activation": null
+    },
+    {
+      "id": "TAX-007",
+      "revision": 1,
+      "agent_id": "tax",
+      "source_id": "normattiva-l207-2024",
+      "anchor": "art. 1, misure sul cuneo fiscale",
+      "status": "draft",
+      "interpretation": "Ulteriore detrazione e recupero al conguaglio da censire",
+      "expression_candidate": null,
+      "reference_date": null,
+      "valid_time": null,
+      "dependencies": [],
+      "uncertainties": [
+        "Acquisire testo completo e coordinato, durata, soglie e rateizzazione"
+      ],
+      "illustrative_tests": [
+        "Verificare perdita del requisito al conguaglio"
+      ],
+      "technical_validation": "not_run",
+      "review": "pending",
+      "activation": null
+    }
+  ]
+}

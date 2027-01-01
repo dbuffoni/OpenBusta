@@ -104,6 +104,16 @@
       "date": "2026-12-28",
       "text": "Autorizzate sei fonti istituzionali dal titolare; censiti nove documenti/pagine puntuali, assegnati agli agenti e registrate otto proposte di ricerca non eseguibili in staging. Nessuna approvazione normativa, validazione tecnica o esecuzione autonoma; corpus attivo invariato. CI da verificare.",
       "evidence": "corpus/staging/proposals-2026-12-28.json"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Aggiunte quattro bozze fiscali non eseguibili (IRPEF lorda, detrazione lavoro, somma e ulteriore detrazione sul cuneo) e due riferimenti Normattiva. Consultati estratti ufficiali, non acquisite versioni integrali. Dodici proposte complessive, nessuna approvata. Nessun nuovo test software; suite e generatore non eseguiti in questa sessione, CI da verificare. Roadmap e decisioni sostanziali invariate; resta aperta la validazione normativa.",
+      "evidence": "corpus/staging/proposals-2026-12-31.json"
+    },
+    {
+      "date": "2027-01-01",
+      "text": "Proposta prima simulazione lordo-netto fittizia: cinque regole concatenate, coefficienti versionati, tre scenari e sette test aggiunti. Portale con sezione Corpus e simulazioni, risultati effettivi e confronto attese, formule, parametri e bozze. Assegnate due nuove fonti agli agenti fiscali e di revisione. CI da verificare; nessuna validazione normativa o attivazione. Decisioni di sicurezza invariate.",
+      "evidence": "corpus/synthetic/payroll-v1.json"
     }
   ],
   "roadmap": [
@@ -119,12 +129,12 @@
     ],
     [
       "3 · Raccolta e governo delle fonti",
-      "Fonti autorizzate e bootstrap in PR",
+      "Fonti autorizzate e bootstrap in main; ampliamento in PR",
       "Identificare fonti, responsabilità di revisione, versioni, decorrenze e condizioni di applicabilità; concordare il trattamento di conflitti e deroghe. Può progredire in parallelo con il linguaggio. Deliverable esplicito AP-004: aggiornamento agentico per domini, staging, workflow di revisione umana singola o per pacchetti e pubblicazione/attivazione versionata separata dal motore. Prototipo backend prima del portale. I nuovi simboli e le loro modifiche passano dalla stessa revisione; nuove funzioni eseguibili richiedono anche revisione software e test. Decisioni D01–D13 concordate: catalogo chiuso delle fonti, agenti coordinati con memoria e coda, proposte e verifiche indipendenti, approvazioni configurabili, release e rollback, limiti di costo e mappa multidimensionale delle lacune. Fonti concrete e contratti tecnici da definire."
     ],
     [
       "4 · Modellazione delle regole retributive",
-      "Prime proposte di ricerca in staging",
+      "Simulazione sintetica in PR; bozze normative separate",
       "Tradurre in regole elementi fissi e variabili, imponibili, contributi, trattenute e conguagli in un perimetro ristretto e documentato. Dipende da fonti e modello delle regole. Dichiarare le voci prodotte da ciascuna regola usando simboli condivisi."
     ],
     [
@@ -206,8 +216,14 @@
     [
       "Corpus normativo",
       "Bozze non eseguibili",
-      "Otto proposte con riferimenti puntuali e lacune; zero regole approvate.",
+      "Dodici proposte con riferimenti puntuali e lacune; zero regole approvate.",
       ""
+    ],
+    [
+      "Lordo-netto sperimentale",
+      "Proposto in PR",
+      "Cinque formule con valori fittizi; tre scenari, anche revisione storica; nessun cedolino reale.",
+      "Simulazione"
     ]
   ],
   "issues": [

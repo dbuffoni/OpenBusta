@@ -1,0 +1,524 @@
+{
+  "version": "1",
+  "status": "synthetic_only",
+  "rules": [
+    {
+      "id": "demo.contributions",
+      "version": 1,
+      "provenance": {
+        "uri": "urn:openbusta:synthetic",
+        "anchor": "contributions",
+        "reviewer": null
+      },
+      "valid_time": {
+        "from": "2026-01-01T00:00:00Z",
+        "to": "2027-01-01T00:00:00Z"
+      },
+      "transaction_time": {
+        "from": "2026-01-01T00:00:00Z",
+        "to": null
+      },
+      "normative_text": {
+        "quotation": "Synthetic example only",
+        "paraphrase": "Fictional payroll scenario: contributions"
+      },
+      "scope": {
+        "layer": 0,
+        "conditions": {
+          "scenario": "synthetic_payroll"
+        }
+      },
+      "body": {
+        "operation": "expression",
+        "dsl_version": "3",
+        "expression": "round_amount(gross * rate, 2)",
+        "symbols": {
+          "gross": {
+            "input": "gross"
+          },
+          "rate": {
+            "parameter_ref": "rate"
+          }
+        }
+      },
+      "defeated_by": [],
+      "golden_tests": [
+        {
+          "input": "standard",
+          "expected": "200.00"
+        },
+        {
+          "input": "revision",
+          "expected": "240.00"
+        },
+        {
+          "input": "low_income",
+          "expected": "10.00"
+        }
+      ],
+      "status": "synthetic",
+      "output": "contributions"
+    },
+    {
+      "id": "demo.taxable",
+      "version": 1,
+      "provenance": {
+        "uri": "urn:openbusta:synthetic",
+        "anchor": "taxable",
+        "reviewer": null
+      },
+      "valid_time": {
+        "from": "2026-01-01T00:00:00Z",
+        "to": "2027-01-01T00:00:00Z"
+      },
+      "transaction_time": {
+        "from": "2026-01-01T00:00:00Z",
+        "to": null
+      },
+      "normative_text": {
+        "quotation": "Synthetic example only",
+        "paraphrase": "Fictional payroll scenario: taxable"
+      },
+      "scope": {
+        "layer": 0,
+        "conditions": {
+          "scenario": "synthetic_payroll"
+        }
+      },
+      "body": {
+        "operation": "expression",
+        "dsl_version": "3",
+        "expression": "gross - contributions",
+        "symbols": {
+          "gross": {
+            "input": "gross"
+          },
+          "contributions": {
+            "derived_ref": "contributions"
+          }
+        }
+      },
+      "defeated_by": [],
+      "golden_tests": [
+        {
+          "input": "standard",
+          "expected": "1800.00"
+        },
+        {
+          "input": "revision",
+          "expected": "1760.00"
+        },
+        {
+          "input": "low_income",
+          "expected": "90.00"
+        }
+      ],
+      "status": "synthetic",
+      "output": "taxable"
+    },
+    {
+      "id": "demo.gross_tax",
+      "version": 1,
+      "provenance": {
+        "uri": "urn:openbusta:synthetic",
+        "anchor": "gross_tax",
+        "reviewer": null
+      },
+      "valid_time": {
+        "from": "2026-01-01T00:00:00Z",
+        "to": "2027-01-01T00:00:00Z"
+      },
+      "transaction_time": {
+        "from": "2026-01-01T00:00:00Z",
+        "to": null
+      },
+      "normative_text": {
+        "quotation": "Synthetic example only",
+        "paraphrase": "Fictional payroll scenario: gross_tax"
+      },
+      "scope": {
+        "layer": 0,
+        "conditions": {
+          "scenario": "synthetic_payroll"
+        }
+      },
+      "body": {
+        "operation": "expression",
+        "dsl_version": "3",
+        "expression": "round_amount(progressive_two(taxable, threshold, low, high), 2)",
+        "symbols": {
+          "taxable": {
+            "derived_ref": "taxable"
+          },
+          "threshold": {
+            "parameter_ref": "threshold"
+          },
+          "low": {
+            "parameter_ref": "low"
+          },
+          "high": {
+            "parameter_ref": "high"
+          }
+        }
+      },
+      "defeated_by": [],
+      "golden_tests": [
+        {
+          "input": "standard",
+          "expected": "260.00"
+        },
+        {
+          "input": "revision",
+          "expected": "252.00"
+        },
+        {
+          "input": "low_income",
+          "expected": "9.00"
+        }
+      ],
+      "status": "synthetic",
+      "output": "gross_tax"
+    },
+    {
+      "id": "demo.net_tax",
+      "version": 1,
+      "provenance": {
+        "uri": "urn:openbusta:synthetic",
+        "anchor": "net_tax",
+        "reviewer": null
+      },
+      "valid_time": {
+        "from": "2026-01-01T00:00:00Z",
+        "to": "2027-01-01T00:00:00Z"
+      },
+      "transaction_time": {
+        "from": "2026-01-01T00:00:00Z",
+        "to": null
+      },
+      "normative_text": {
+        "quotation": "Synthetic example only",
+        "paraphrase": "Fictional payroll scenario: net_tax"
+      },
+      "scope": {
+        "layer": 0,
+        "conditions": {
+          "scenario": "synthetic_payroll"
+        }
+      },
+      "body": {
+        "operation": "expression",
+        "dsl_version": "3",
+        "expression": "max(zero, gross_tax - credit)",
+        "symbols": {
+          "zero": {
+            "parameter_ref": "zero"
+          },
+          "gross_tax": {
+            "derived_ref": "gross_tax"
+          },
+          "credit": {
+            "parameter_ref": "credit"
+          }
+        }
+      },
+      "defeated_by": [],
+      "golden_tests": [
+        {
+          "input": "standard",
+          "expected": "210.00"
+        },
+        {
+          "input": "revision",
+          "expected": "202.00"
+        },
+        {
+          "input": "low_income",
+          "expected": "0"
+        }
+      ],
+      "status": "synthetic",
+      "output": "net_tax"
+    },
+    {
+      "id": "demo.net",
+      "version": 1,
+      "provenance": {
+        "uri": "urn:openbusta:synthetic",
+        "anchor": "net",
+        "reviewer": null
+      },
+      "valid_time": {
+        "from": "2026-01-01T00:00:00Z",
+        "to": "2027-01-01T00:00:00Z"
+      },
+      "transaction_time": {
+        "from": "2026-01-01T00:00:00Z",
+        "to": null
+      },
+      "normative_text": {
+        "quotation": "Synthetic example only",
+        "paraphrase": "Fictional payroll scenario: net"
+      },
+      "scope": {
+        "layer": 0,
+        "conditions": {
+          "scenario": "synthetic_payroll"
+        }
+      },
+      "body": {
+        "operation": "expression",
+        "dsl_version": "3",
+        "expression": "gross - contributions - net_tax",
+        "symbols": {
+          "gross": {
+            "input": "gross"
+          },
+          "contributions": {
+            "derived_ref": "contributions"
+          },
+          "net_tax": {
+            "derived_ref": "net_tax"
+          }
+        }
+      },
+      "defeated_by": [],
+      "golden_tests": [
+        {
+          "input": "standard",
+          "expected": "1590.00"
+        },
+        {
+          "input": "revision",
+          "expected": "1558.00"
+        },
+        {
+          "input": "low_income",
+          "expected": "90.00"
+        }
+      ],
+      "status": "synthetic",
+      "output": "net"
+    }
+  ],
+  "symbols": [
+    {
+      "name": "gross",
+      "category": "input",
+      "source": "gross",
+      "unit": "EUR",
+      "description": "Retribuzione lorda"
+    },
+    {
+      "name": "rate",
+      "category": "parameter",
+      "source": "rate",
+      "unit": "1",
+      "description": "Aliquota contributiva fittizia"
+    },
+    {
+      "name": "threshold",
+      "category": "parameter",
+      "source": "threshold",
+      "unit": "EUR",
+      "description": "Soglia fiscale fittizia"
+    },
+    {
+      "name": "low",
+      "category": "parameter",
+      "source": "low",
+      "unit": "1",
+      "description": "Aliquota bassa fittizia"
+    },
+    {
+      "name": "high",
+      "category": "parameter",
+      "source": "high",
+      "unit": "1",
+      "description": "Aliquota alta fittizia"
+    },
+    {
+      "name": "credit",
+      "category": "parameter",
+      "source": "credit",
+      "unit": "EUR",
+      "description": "Detrazione fittizia"
+    },
+    {
+      "name": "zero",
+      "category": "parameter",
+      "source": "zero",
+      "unit": "EUR",
+      "description": "Zero monetario"
+    },
+    {
+      "name": "contributions",
+      "category": "derived",
+      "source": "contributions",
+      "unit": "EUR",
+      "description": "contributions"
+    },
+    {
+      "name": "taxable",
+      "category": "derived",
+      "source": "taxable",
+      "unit": "EUR",
+      "description": "taxable"
+    },
+    {
+      "name": "gross_tax",
+      "category": "derived",
+      "source": "gross_tax",
+      "unit": "EUR",
+      "description": "gross_tax"
+    },
+    {
+      "name": "net_tax",
+      "category": "derived",
+      "source": "net_tax",
+      "unit": "EUR",
+      "description": "net_tax"
+    },
+    {
+      "name": "net",
+      "category": "derived",
+      "source": "net",
+      "unit": "EUR",
+      "description": "net"
+    }
+  ],
+  "parameters": [
+    {
+      "key": "rate",
+      "version": "1",
+      "value": "0.10",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": "2027-01-01T00:00:00Z",
+      "known_from": "2026-01-01T00:00:00Z",
+      "known_to": "2026-07-01T00:00:00Z",
+      "source": "urn:openbusta:synthetic"
+    },
+    {
+      "key": "rate",
+      "version": "2",
+      "value": "0.12",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": "2027-01-01T00:00:00Z",
+      "known_from": "2026-07-01T00:00:00Z",
+      "known_to": null,
+      "source": "urn:openbusta:synthetic"
+    },
+    {
+      "key": "threshold",
+      "version": "1",
+      "value": "1000",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": "2027-01-01T00:00:00Z",
+      "known_from": "2026-01-01T00:00:00Z",
+      "known_to": null,
+      "source": "urn:openbusta:synthetic"
+    },
+    {
+      "key": "low",
+      "version": "1",
+      "value": "0.10",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": "2027-01-01T00:00:00Z",
+      "known_from": "2026-01-01T00:00:00Z",
+      "known_to": null,
+      "source": "urn:openbusta:synthetic"
+    },
+    {
+      "key": "high",
+      "version": "1",
+      "value": "0.20",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": "2027-01-01T00:00:00Z",
+      "known_from": "2026-01-01T00:00:00Z",
+      "known_to": null,
+      "source": "urn:openbusta:synthetic"
+    },
+    {
+      "key": "credit",
+      "version": "1",
+      "value": "50",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": "2027-01-01T00:00:00Z",
+      "known_from": "2026-01-01T00:00:00Z",
+      "known_to": null,
+      "source": "urn:openbusta:synthetic"
+    },
+    {
+      "key": "zero",
+      "version": "1",
+      "value": "0",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_to": "2027-01-01T00:00:00Z",
+      "known_from": "2026-01-01T00:00:00Z",
+      "known_to": null,
+      "source": "urn:openbusta:synthetic"
+    }
+  ],
+  "research_links": [
+    {
+      "rule": "demo.contributions",
+      "proposal": "TAX-001",
+      "relationship": "topic_only_not_normative_evidence"
+    },
+    {
+      "rule": "demo.taxable",
+      "proposal": "TAX-001",
+      "relationship": "topic_only_not_normative_evidence"
+    },
+    {
+      "rule": "demo.gross_tax",
+      "proposal": "TAX-004",
+      "relationship": "topic_only_not_normative_evidence"
+    },
+    {
+      "rule": "demo.net_tax",
+      "proposal": "TAX-005",
+      "relationship": "topic_only_not_normative_evidence"
+    }
+  ],
+  "cases": [
+    {
+      "id": "standard",
+      "gross": "2000",
+      "valid_at": "2026-06-01T00:00:00Z",
+      "known_at": "2026-06-01T00:00:00Z",
+      "expected": {
+        "contributions": "200.00",
+        "taxable": "1800.00",
+        "gross_tax": "260.00",
+        "net_tax": "210.00",
+        "net": "1590.00"
+      }
+    },
+    {
+      "id": "revision",
+      "gross": "2000",
+      "valid_at": "2026-06-01T00:00:00Z",
+      "known_at": "2026-07-01T00:00:00Z",
+      "expected": {
+        "contributions": "240.00",
+        "taxable": "1760.00",
+        "gross_tax": "252.00",
+        "net_tax": "202.00",
+        "net": "1558.00"
+      }
+    },
+    {
+      "id": "low_income",
+      "gross": "100",
+      "valid_at": "2026-06-01T00:00:00Z",
+      "known_at": "2026-06-01T00:00:00Z",
+      "expected": {
+        "contributions": "10.00",
+        "taxable": "90.00",
+        "gross_tax": "9.00",
+        "net_tax": "0",
+        "net": "90.00"
+      }
+    }
+  ]
+}

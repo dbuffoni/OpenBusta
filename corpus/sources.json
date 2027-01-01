@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "authorization_record": {
     "date": "2026-12-28",
     "actor": "project owner",
@@ -131,6 +131,24 @@
       "domain": "tax",
       "uri": "https://infoprecompilata.agenziaentrate.gov.it/portale/it/semplificata-mod-lavoro-dipendente-e-pensioni",
       "anchor": "Scheda lavoro dipendente, locazione neoassunti",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
+    },
+    {
+      "id": "normattiva-tuir-13",
+      "domain": "tax",
+      "uri": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=13&atto.articolo.sottoArticolo=1&atto.articolo.tipoArticolo=0&atto.codiceRedazionale=086U0917&atto.dataPubblicazioneGazzetta=1986-12-31",
+      "anchor": "DPR 917/1986 art. 13",
+      "authorization": "approved",
+      "kind": "document",
+      "basis": "within owner-authorized institutional source; no rule approval"
+    },
+    {
+      "id": "normattiva-l207-2024",
+      "domain": "tax",
+      "uri": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.codiceRedazionale=24G00229&atto.dataPubblicazioneGazzetta=2024-12-31",
+      "anchor": "Legge 207/2024 art. 1, misure fiscali lavoro dipendente",
       "authorization": "approved",
       "kind": "document",
       "basis": "within owner-authorized institutional source; no rule approval"
