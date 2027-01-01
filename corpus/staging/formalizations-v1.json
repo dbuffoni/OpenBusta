@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "kind": "non_executable_formalization_candidates",
+  "test_data": "fictional_only",
+  "items": [
+    {
+      "proposal_id": "TAX-001",
+      "proposal_revision": 1,
+      "revision": 1,
+      "status": "draft",
+      "dsl_version": "3",
+      "expression": "base_lorda - contributi_obbligatori",
+      "units": {
+        "base_lorda": "EUR",
+        "contributi_obbligatori": "EUR"
+      },
+      "output_unit": "EUR",
+      "tests": [
+        {
+          "id": "case-1",
+          "values": {
+            "base_lorda": "2000",
+            "contributi_obbligatori": "180"
+          },
+          "expected": "1820"
+        },
+        {
+          "id": "case-2",
+          "values": {
+            "base_lorda": "0",
+            "contributi_obbligatori": "0"
+          },
+          "expected": "0"
+        }
+      ],
+      "evidence_status": "not_verified",
+      "valid_time": null,
+      "approval": null,
+      "activation": null
+    },
+    {
+      "proposal_id": "TAX-002",
+      "proposal_revision": 1,
+      "revision": 1,
+      "status": "draft",
+      "dsl_version": "3",
+      "expression": "min(contributi_sanitari_qualificati, limite_annuo_residuo)",
+      "units": {
+        "contributi_sanitari_qualificati": "EUR",
+        "limite_annuo_residuo": "EUR"
+      },
+      "output_unit": "EUR",
+      "tests": [
+        {
+          "id": "case-1",
+          "values": {
+            "contributi_sanitari_qualificati": "100",
+            "limite_annuo_residuo": "60"
+          },
+          "expected": "60"
+        },
+        {
+          "id": "case-2",
+          "values": {
+            "contributi_sanitari_qualificati": "40",
+            "limite_annuo_residuo": "60"
+          },
+          "expected": "40"
+        },
+        {
+          "id": "case-3",
+          "values": {
+            "contributi_sanitari_qualificati": "40",
+            "limite_annuo_residuo": "0"
+          },
+          "expected": "0"
+        }
+      ],
+      "evidence_status": "not_verified",
+      "valid_time": null,
+      "approval": null,
+      "activation": null
+    },
+    {
+      "proposal_id": "SOC-001",
+      "proposal_revision": 1,
+      "revision": 1,
+      "status": "draft",
+      "dsl_version": "3",
+      "expression": "max(retribuzione_giornaliera, minimale_giornaliero)",
+      "units": {
+        "retribuzione_giornaliera": "EUR/day",
+        "minimale_giornaliero": "EUR/day"
+      },
+      "output_unit": "EUR/day",
+      "tests": [
+        {
+          "id": "case-1",
+          "values": {
+            "retribuzione_giornaliera": "50",
+            "minimale_giornaliero": "60"
+          },
+          "expected": "60"
+        },
+        {
+          "id": "case-2",
+          "values": {
+            "retribuzione_giornaliera": "70",
+            "minimale_giornaliero": "60"
+          },
+          "expected": "70"
+        },
+        {
+          "id": "case-3",
+          "values": {
+            "retribuzione_giornaliera": "60",
+            "minimale_giornaliero": "60"
+          },
+          "expected": "60"
+        }
+      ],
+      "evidence_status": "not_verified",
+      "valid_time": null,
+      "approval": null,
+      "activation": null
+    },
+    {
+      "proposal_id": "SOC-002",
+      "proposal_revision": 1,
+      "revision": 1,
+      "status": "draft",
+      "dsl_version": "3",
+      "expression": "max(base_effettiva, pavimento_retributivo_applicabile)",
+      "units": {
+        "base_effettiva": "EUR",
+        "pavimento_retributivo_applicabile": "EUR"
+      },
+      "output_unit": "EUR",
+      "tests": [
+        {
+          "id": "case-1",
+          "values": {
+            "base_effettiva": "100",
+            "pavimento_retributivo_applicabile": "120"
+          },
+          "expected": "120"
+        },
+        {
+          "id": "case-2",
+          "values": {
+            "base_effettiva": "130",
+            "pavimento_retributivo_applicabile": "120"
+          },
+          "expected": "130"
+        }
+      ],
+      "evidence_status": "not_verified",
+      "valid_time": null,
+      "approval": null,
+      "activation": null
+    },
+    {
+      "proposal_id": "LAW-001",
+      "proposal_revision": 1,
+      "revision": 1,
+      "status": "draft",
+      "dsl_version": "3",
+      "expression": "fondo_pregresso * (tasso_fisso + coefficiente_foi * variazione_foi)",
+      "units": {
+        "fondo_pregresso": "EUR",
+        "tasso_fisso": "1",
+        "coefficiente_foi": "1",
+        "variazione_foi": "1"
+      },
+      "output_unit": "EUR",
+      "tests": [
+        {
+          "id": "case-1",
+          "values": {
+            "fondo_pregresso": "10000",
+            "tasso_fisso": "0.01",
+            "coefficiente_foi": "0.5",
+            "variazione_foi": "0.02"
+          },
+          "expected": "200"
+        },
+        {
+          "id": "case-2",
+          "values": {
+            "fondo_pregresso": "0",
+            "tasso_fisso": "0.01",
+            "coefficiente_foi": "0.5",
+            "variazione_foi": "0.02"
+          },
+          "expected": "0"
+        }
+      ],
+      "evidence_status": "not_verified",
+      "valid_time": null,
+      "approval": null,
+      "activation": null
+    },
+    {
+      "proposal_id": "TAX-004",
+      "proposal_revision": 1,
+      "revision": 1,
+      "status": "draft",
+      "dsl_version": "3",
+      "expression": "base * aliquota1 + max(zero, base - soglia1) * (aliquota2 - aliquota1) + max(zero, base - soglia2) * (aliquota3 - aliquota2)",
+      "units": {
+        "base": "EUR",
+        "aliquota1": "1",
+        "zero": "EUR",
+        "soglia1": "EUR",
+        "aliquota2": "1",
+        "soglia2": "EUR",
+        "aliquota3": "1"
+      },
+      "output_unit": "EUR",
+      "tests": [
+        {
+          "id": "case-1",
+          "values": {
+            "base": "50",
+            "aliquota1": "0.1",
+            "zero": "0",
+            "soglia1": "100",
+            "aliquota2": "0.2",
+            "soglia2": "200",
+            "aliquota3": "0.3"
+          },
+          "expected": "5"
+        },
+        {
+          "id": "case-2",
+          "values": {
+            "base": "150",
+            "aliquota1": "0.1",
+            "zero": "0",
+            "soglia1": "100",
+            "aliquota2": "0.2",
+            "soglia2": "200",
+            "aliquota3": "0.3"
+          },
+          "expected": "20"
+        },
+        {
+          "id": "case-3",
+          "values": {
+            "base": "250",
+            "aliquota1": "0.1",
+            "zero": "0",
+            "soglia1": "100",
+            "aliquota2": "0.2",
+            "soglia2": "200",
+            "aliquota3": "0.3"
+          },
+          "expected": "45"
+        },
+        {
+          "id": "case-4",
+          "values": {
+            "base": "100",
+            "aliquota1": "0.1",
+            "zero": "0",
+            "soglia1": "100",
+            "aliquota2": "0.2",
+            "soglia2": "200",
+            "aliquota3": "0.3"
+          },
+          "expected": "10"
+        },
+        {
+          "id": "case-5",
+          "values": {
+            "base": "200",
+            "aliquota1": "0.1",
+            "zero": "0",
+            "soglia1": "100",
+            "aliquota2": "0.2",
+            "soglia2": "200",
+            "aliquota3": "0.3"
+          },
+          "expected": "30"
+        }
+      ],
+      "evidence_status": "not_verified",
+      "valid_time": null,
+      "approval": null,
+      "activation": null
+    }
+  ]
+}
