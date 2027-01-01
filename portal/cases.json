@@ -484,5 +484,59 @@
     "Isolamento bozze",
     "Una regola in stato draft",
     "Rifiuto"
+  ],
+  "test_staging.StagingTests.test_inventory": [
+    "Corpus staging",
+    "Inventario formalizzazioni",
+    "6 formule, 17 casi fittizi, 6 bozze senza formula",
+    "Verifiche tecniche superate, zero approvazioni"
+  ],
+  "test_staging.StagingTests.test_wrong_expected": [
+    "Corpus staging",
+    "Atteso errato",
+    "Risultato atteso alterato",
+    "Verifica fallita"
+  ],
+  "test_staging.StagingTests.test_wrong_unit": [
+    "Corpus staging",
+    "Unità errata",
+    "Risultato monetario dichiarato in ore",
+    "Rifiuto"
+  ],
+  "test_staging.StagingTests.test_activation_rejected": [
+    "Corpus staging",
+    "Attivazione vietata",
+    "Data di attivazione nella bozza",
+    "Rifiuto"
+  ],
+  "test_staging.StagingTests.test_approval_rejected": [
+    "Corpus staging",
+    "Approvazione vietata",
+    "Approvazione agentica",
+    "Rifiuto"
+  ],
+  "test_staging.StagingTests.test_unknown_proposal": [
+    "Corpus staging",
+    "Proposta inesistente",
+    "ID non registrato",
+    "Rifiuto"
+  ],
+  "test_staging.StagingTests.test_duplicate": [
+    "Corpus staging",
+    "Formalizzazione duplicata",
+    "Stessa proposta due volte",
+    "Rifiuto"
+  ],
+  "test_staging.StagingTests.test_denied_source": [
+    "Corpus staging",
+    "Fonte non autorizzata",
+    "Autorizzazione pendente",
+    "Rifiuto"
+  ],
+  "test_staging.StagingTests.test_missing_assignment": [
+    "Corpus staging",
+    "Fonte non assegnata",
+    "Agente fiscale senza fonti",
+    "Rifiuto"
   ]
 }
