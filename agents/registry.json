@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "agents": [
     {
       "id": "coordinator",
@@ -20,7 +20,9 @@
         "inps-minimum-general",
         "inail-25-2026",
         "gu-ferie-2004",
-        "ade-dipendenti"
+        "ade-dipendenti",
+        "normattiva-tuir-13",
+        "normattiva-l207-2024"
       ],
       "model": null,
       "fallback": null,
@@ -37,7 +39,9 @@
         "normattiva-tuir-11",
         "ade",
         "gu",
-        "ade-dipendenti"
+        "ade-dipendenti",
+        "normattiva-tuir-13",
+        "normattiva-l207-2024"
       ],
       "model": null,
       "fallback": null,
@@ -127,7 +131,9 @@
         "inps-minimum-general",
         "inail-25-2026",
         "gu-ferie-2004",
-        "ade-dipendenti"
+        "ade-dipendenti",
+        "normattiva-tuir-13",
+        "normattiva-l207-2024"
       ],
       "model": null,
       "fallback": null,
